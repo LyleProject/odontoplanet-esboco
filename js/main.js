@@ -227,7 +227,195 @@
   })();
 
   /* ------------------------------------------------------------------
-     7. Ano do rodapé
+     7. Natal: guirlanda de pinheiro com pisca-pisca
+     Desenhada aqui para acompanhar a largura da tela. As lâmpadas acendem
+     em sequência (como um pisca-pisca de 4 canais) e o modo muda sozinho.
+     ------------------------------------------------------------------ */
+  (function guirlanda() {
+    var caixa = doc.querySelector('[data-guirlanda]');
+    if (!caixa || !doc.createElementNS) return;
+
+    var NS = 'http://www.w3.org/2000/svg';
+    var LAMPADAS = [
+      { apagada: '#9E3044', acesa: '#FF5C77', miolo: '#FFD9DF' },
+      { apagada: '#B0841F', acesa: '#FFCB3D', miolo: '#FFF6CF' },
+      { apagada: '#2C5FA3', acesa: '#4D9FFF', miolo: '#D6EAFF' },
+      { apagada: '#21754C', acesa: '#35CC85', miolo: '#D2F8E4' }
+    ];
+    var VERDES = [['#0E4B38', 2.1], ['#1C7550', 1.7], ['#58AA7B', 1.25]];
+    var MODOS = ['modo-seq', 'modo-respira', 'modo-seq', 'modo-cintila'];
+    var VIDRO = 'M-4,5.5 C-7.2,9.5 -6.8,15.5 0,21.8 C6.8,15.5 7.2,9.5 4,5.5 Z';
+    var DENTE = 'M7.6 2.5C5 2.5 3.4 4.6 3.4 7.3c0 2 .7 3.3 1.2 5.3.5 2 .6 4.2 1.2 6.3.3 1.2.9 2.6 1.9 2.6 1.3 0 1.5-1.9 1.8-3.6.3-1.6.8-3 2.5-3s2.2 1.4 2.5 3c.3 1.7.5 3.6 1.8 3.6 1 0 1.6-1.4 1.9-2.6.6-2.1.7-4.3 1.2-6.3.5-2 1.2-3.3 1.2-5.3 0-2.7-1.6-4.8-4.2-4.8-1.9 0-2.8 1-4.4 1s-2.5-1-4.4-1z';
+    var larguraFeita = 0;
+    var svgAtual = null;
+    var modo = 0;
+
+    function no(nome, attrs, pai) {
+      var e = doc.createElementNS(NS, nome);
+      for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]);
+      if (pai) pai.appendChild(e);
+      return e;
+    }
+    function f(v) { return Math.round(v * 10) / 10; }
+    // sorteio com semente fixa: a guirlanda sai sempre igual
+    function sorteador(semente) {
+      return function () { semente = (semente * 1664525 + 1013904223) % 4294967296; return semente / 4294967296; };
+    }
+    function estrela(R) {
+      var d = '';
+      for (var i = 0; i < 10; i++) {
+        var r = i % 2 ? R * 0.47 : R, a = (-90 + i * 36) * Math.PI / 180;
+        d += (i ? 'L' : 'M') + f(r * Math.cos(a)) + ',' + f(r * Math.sin(a));
+      }
+      return d + 'Z';
+    }
+
+    function desenhar() {
+      var L = Math.round(caixa.getBoundingClientRect().width);
+      if (!L || L === larguraFeita) return;
+      larguraFeita = L;
+
+      var vaos = Math.max(2, Math.round(L / (L < 700 ? 195 : 250)));
+      var vao = L / vaos;
+      var topo = 9;
+      var barriga = L < 700 ? 24 : 30;
+      var alto = topo + barriga + 66;
+      var rnd = sorteador(1225);
+      function ponto(i, u) { return { x: (i + u) * vao, y: topo + barriga * 4 * u * (1 - u) }; }
+      function inclinacao(u) { return Math.atan2(barriga * 4 * (1 - 2 * u), vao); }
+
+      caixa.textContent = '';
+      var svg = no('svg', { viewBox: '0 0 ' + L + ' ' + alto, width: L, height: alto, focusable: 'false', 'class': menosMovimento ? 'modo-fixo' : MODOS[modo] }, caixa);
+      svgAtual = svg;
+      var defs = no('defs', {}, svg);
+      LAMPADAS.forEach(function (c, i) {
+        var g = no('radialGradient', { id: 'halo-' + i }, defs);
+        no('stop', { offset: '0', 'stop-color': c.acesa, 'stop-opacity': '.62' }, g);
+        no('stop', { offset: '.45', 'stop-color': c.acesa, 'stop-opacity': '.2' }, g);
+        no('stop', { offset: '1', 'stop-color': c.acesa, 'stop-opacity': '0' }, g);
+      });
+
+      // ramos: agulhas de pinheiro ao longo de cada vão
+      var agulhas = ['', '', ''];
+      var cordao = 'M0,' + topo;
+      for (var i = 0; i < vaos; i++) {
+        cordao += 'Q' + f((i + 0.5) * vao) + ',' + f(topo + barriga * 2) + ' ' + f((i + 1) * vao) + ',' + topo;
+        for (var u = 0; u <= 1; u += 2 / vao) {
+          var p = ponto(i, u), a = inclinacao(u);
+          for (var k = 0; k < 5; k++) {
+            var lado = k % 2 ? 1 : -1;
+            var base = rnd() < 0.5 ? a : a + Math.PI;
+            var ang = base + lado * (0.4 + rnd() * 0.95) * (base === a ? 1 : -1);
+            var comp = (lado > 0 ? 10 : 7.5) + rnd() * 9;
+            var sorte = rnd();
+            var tom = sorte < 0.5 ? 0 : sorte < 0.86 ? 1 : 2;
+            agulhas[tom] += 'M' + f(p.x + (rnd() - 0.5) * 3) + ',' + f(p.y + (rnd() - 0.5) * 3) + 'l' + f(Math.cos(ang) * comp) + ',' + f(Math.sin(ang) * comp);
+          }
+        }
+      }
+      no('path', { d: agulhas[0], fill: 'none', stroke: VERDES[0][0], 'stroke-width': VERDES[0][1], 'stroke-linecap': 'round' }, svg);
+      no('path', { d: cordao, fill: 'none', stroke: '#0A382B', 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+      no('path', { d: agulhas[1], fill: 'none', stroke: VERDES[1][0], 'stroke-width': VERDES[1][1], 'stroke-linecap': 'round' }, svg);
+      no('path', { d: agulhas[2], fill: 'none', stroke: VERDES[2][0], 'stroke-width': VERDES[2][1], 'stroke-linecap': 'round' }, svg);
+
+      // microluzes quentes espalhadas pelos ramos (cintilam por conta própria)
+      for (var m = 0; m < vaos; m++) {
+        for (var w = 0.06 + rnd() * 0.05; w < 0.97; w += 0.085 + rnd() * 0.05) {
+          var mp = ponto(m, w);
+          var mx = f(mp.x + (rnd() - 0.5) * 6), my = f(mp.y + (rnd() - 0.5) * 12);
+          var micro = no('g', { 'class': 'micro', style: '--r:' + f(rnd()) + ';--d:' + f(2.2 + rnd() * 2.4) + 's' }, svg);
+          no('circle', { cx: mx, cy: my, r: 4.6, fill: '#FFE9A6', opacity: '.3' }, micro);
+          no('circle', { cx: mx, cy: my, r: 1.5, fill: '#FFF8DC' }, micro);
+        }
+      }
+
+      // enfeites pendurados no meio de cada vão: estrela, planeta e dentinho
+      for (var v = 0; v < vaos; v++) {
+        var meio = ponto(v, 0.5);
+        var fio = 15 + (v % 3) * 5;
+        var fora = no('g', { transform: 'translate(' + f(meio.x) + ' ' + f(meio.y + 2) + ')' }, svg);
+        var g = no('g', { 'class': 'enfeite b' + (v % 3 + 1) }, fora);
+        no('path', { d: 'M0,0V' + fio, stroke: '#C9A23A', 'stroke-width': 1, fill: 'none' }, g);
+        no('rect', { x: -2.2, y: fio - 1, width: 4.4, height: 3.4, rx: 1, fill: '#C9A23A' }, g);
+        var tipo = v % 3;
+        if (tipo === 0) {
+          no('path', { d: estrela(10), transform: 'translate(0 ' + (fio + 11) + ')', fill: '#F3C54D', stroke: '#F3C54D', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, g);
+          no('path', { d: estrela(4.2), transform: 'translate(0 ' + (fio + 11) + ')', fill: '#FFE9A6' }, g);
+        } else if (tipo === 1) {
+          var py = fio + 10.5;
+          no('ellipse', { cx: 0, cy: py, rx: 14, ry: 3.6, fill: 'none', stroke: '#F3C54D', 'stroke-width': 2, transform: 'rotate(-18 0 ' + py + ')' }, g);
+          no('circle', { cx: 0, cy: py, r: 8.4, fill: '#E9566F' }, g);
+          no('path', { d: 'M-7.6,' + (py - 2.6) + 'q2.5,-2.2 5,0t5,0t5,0v3q-2.5,2.2 -5,0t-5,0t-5,0z', fill: '#FFC2CE' }, g);
+          no('path', { d: 'M-13.3,' + (py + 1.1) + 'A14,3.6 0 0 0 13.3,' + (py + 1.1), fill: 'none', stroke: '#F3C54D', 'stroke-width': 2, 'stroke-linecap': 'round', transform: 'rotate(-18 0 ' + py + ')' }, g);
+        } else {
+          no('path', { d: DENTE, transform: 'translate(-9.6 ' + (fio + 1) + ') scale(.8)', fill: '#fff', stroke: '#C9A23A', 'stroke-width': 1.3, 'stroke-linejoin': 'round' }, g);
+        }
+      }
+
+      // lâmpadas do pisca-pisca
+      var posicoes = [0.13, 0.36, 0.64, 0.87];
+      var numero = 0;
+      for (var s = 0; s < vaos; s++) {
+        for (var q = 0; q < posicoes.length; q++) {
+          var lp = ponto(s, posicoes[q]);
+          var cor = LAMPADAS[numero % 4];
+          var giro = Math.round((rnd() - 0.5) * 26 + inclinacao(posicoes[q]) * 20);
+          var lamp = no('g', { 'class': 'lampada', transform: 'translate(' + f(lp.x) + ' ' + f(lp.y + 3) + ') rotate(' + giro + ')' }, svg);
+          no('path', { d: VIDRO, fill: cor.apagada }, lamp);
+          var luz = no('g', { 'class': 'luz', style: '--f:' + (numero % 4) + ';--r:' + f(rnd()) }, lamp);
+          no('circle', { cx: 0, cy: 13, r: 19, fill: 'url(#halo-' + (numero % 4) + ')' }, luz);
+          no('path', { d: VIDRO, fill: cor.acesa }, luz);
+          no('ellipse', { cx: 0, cy: 13.5, rx: 2.7, ry: 4.8, fill: cor.miolo, opacity: '.9' }, luz);
+          no('ellipse', { cx: -2.4, cy: 10.5, rx: 1, ry: 2.3, fill: '#fff', opacity: '.55', transform: 'rotate(18 -2.4 10.5)' }, lamp);
+          no('rect', { x: -3.5, y: 0, width: 7, height: 6.4, rx: 1.4, fill: '#B8892B' }, lamp);
+          no('path', { d: 'M-3.5,2.4H3.5M-3.5,4.4H3.5', stroke: '#8A6519', 'stroke-width': 0.7, fill: 'none' }, lamp);
+          numero++;
+        }
+      }
+
+      // laços nas pontas de cada vão
+      for (var j = 1; j < vaos; j++) {
+        var laco = no('g', { transform: 'translate(' + f(j * vao) + ' ' + (topo + 1) + ')' }, svg);
+        no('path', { d: 'M-1,1 L-9,17 L-3.5,13.5 L0,5 Z M1,1 L9,17 L3.5,13.5 L0,5 Z', fill: '#B92B40' }, laco);
+        no('path', { d: 'M0,0 C-5,-10 -18,-10 -16,0 C-18,9 -5,8 0,0 Z M0,0 C5,-10 18,-10 16,0 C18,9 5,8 0,0 Z', fill: '#DC4259' }, laco);
+        no('circle', { cx: 0, cy: 0, r: 3.6, fill: '#B92B40' }, laco);
+      }
+    }
+
+    function natalNaTela() { return raiz.getAttribute('data-tema') === 'natal'; }
+
+    desenhar();
+    var espera = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(espera);
+      espera = setTimeout(desenhar, 180);
+    });
+    // a Prévia troca o tema sem recarregar: desenha quando o Natal aparece
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () { if (natalNaTela()) desenhar(); }).observe(raiz, { attributes: true, attributeFilter: ['data-tema'] });
+    }
+    // troca o modo do pisca-pisca de tempos em tempos, ou quando alguém toca na guirlanda
+    function proximoModo() {
+      if (!svgAtual || !natalNaTela()) return;
+      modo = (modo + 1) % MODOS.length;
+      svgAtual.setAttribute('class', MODOS[modo]);
+    }
+    if (!menosMovimento) {
+      setInterval(function () { if (!doc.hidden) proximoModo(); }, 14400);
+      caixa.addEventListener('click', proximoModo);
+    }
+  })();
+
+  /* ------------------------------------------------------------------
+     8. Ano Novo: o ano que vem, no cartão da chamada
+     ------------------------------------------------------------------ */
+  todos('[data-ano-que-vem]').forEach(function (el) {
+    var ano = (window.Odontoplanet && window.Odontoplanet.anoQueVem) || (new Date().getFullYear() + 1);
+    el.textContent = String(ano);
+  });
+
+  /* ------------------------------------------------------------------
+     9. Ano do rodapé
      ------------------------------------------------------------------ */
   todos('[data-ano]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 })();

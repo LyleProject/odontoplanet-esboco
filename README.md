@@ -10,9 +10,9 @@ Publicado em: https://lyleproject.github.io/odontoplanet-esboco/
 | --- | --- |
 | `index.html` | Todo o conteúdo e os textos |
 | `css/style.css` | Visual (mobile first) e as três versões de época |
-| `js/main.js` | Seletor "Prévia", carrossel, galeria e animações |
+| `js/main.js` | Seletor "Prévia", carrossel, galeria, animações e a guirlanda de Natal com pisca-pisca |
 | `img/` | Fotos otimizadas (WebP com JPEG de reserva) |
-| `fonts/` | Fredoka (títulos) e Nunito (texto), hospedadas no próprio site |
+| `fonts/` | Fraunces (títulos) e Figtree (texto), hospedadas no próprio site |
 | `og.jpg` | Imagem que aparece ao compartilhar o link (1200x630) |
 
 ## Versões de época
@@ -26,6 +26,8 @@ A troca é automática, pela data (horário de São Paulo):
 | Normal | resto do ano | `?tema=normal` |
 
 O botão "Prévia", no canto inferior esquerdo, faz a mesma troca. As datas ficam na função `temaPorData`, no começo do `index.html`.
+
+No Natal, a guirlanda do topo é desenhada pelo `js/main.js` na largura da tela. As lâmpadas acendem em sequência e o ritmo muda sozinho de tempos em tempos (ou ao tocar na guirlanda). No Ano Novo, o cartão da chamada mostra o ano seguinte automaticamente.
 
 ## Depoimentos
 
