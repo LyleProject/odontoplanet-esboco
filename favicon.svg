@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <defs>
+    <clipPath id="p"><circle cx="41" cy="43" r="16"/></clipPath>
+    <clipPath id="f"><path d="M0,-25 C10,-16 12,-2 9.5,17 L-9.5,17 C-12,-2 -10,-16 0,-25 Z"/></clipPath>
+  </defs>
+  <g transform="rotate(-18 41 43)"><ellipse cx="41" cy="43" rx="29" ry="8.5" fill="none" stroke="#FFCF4A" stroke-width="5"/></g>
+  <circle cx="41" cy="43" r="16" fill="#F0607F"/>
+  <g clip-path="url(#p)">
+    <path d="M23,36 q4.5,-4 9,0 t9,0 t9,0 t9,0 v5 q-4.5,4 -9,0 t-9,0 t-9,0 t-9,0 z" fill="#FFB7C5"/>
+    <path d="M23,45 q4.5,-4 9,0 t9,0 t9,0 t9,0 v5 q-4.5,4 -9,0 t-9,0 t-9,0 t-9,0 z" fill="#B9A3F0"/>
+    <path d="M23,54 q4.5,-4 9,0 t9,0 t9,0 t9,0 v5 q-4.5,4 -9,0 t-9,0 t-9,0 t-9,0 z" fill="#8CC0F6"/>
+  </g>
+  <g transform="rotate(-18 41 43)"><path d="M12,43 A29,8.5 0 0 0 70,43" fill="none" stroke="#FFCF4A" stroke-width="5" stroke-linecap="round"/></g>
+  <g transform="translate(21 25) rotate(34) scale(.84)">
+    <path d="M-5.5,17 Q0,33 5.5,17 Z" fill="#FFB02E"/>
+    <path d="M-9.5,5 L-19,21 L-9.5,17 Z" fill="#F0607F"/>
+    <path d="M9.5,5 L19,21 L9.5,17 Z" fill="#F0607F"/>
+    <path d="M0,-25 C10,-16 12,-2 9.5,17 L-9.5,17 C-12,-2 -10,-16 0,-25 Z" fill="#7FB0EC"/>
+    <rect x="-14" y="-27" width="28" height="15" fill="#F0607F" clip-path="url(#f)"/>
+    <circle cx="0" cy="-1" r="5.4" fill="#fff"/>
+    <circle cx="0" cy="-1" r="3" fill="#2B6CC4"/>
+  </g>
+  <path d="M58,9 l1.5,3.7 3.7,1.5 -3.7,1.5 -1.5,3.7 -1.5,-3.7 -3.7,-1.5 3.7,-1.5z" fill="#FFCF4A"/>
+  <path d="M9,54 l1,2.5 2.5,1 -2.5,1 -1,2.5 -1,-2.5 -2.5,-1 2.5,-1z" fill="#8CC0F6"/>
+</svg>

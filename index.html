@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<!--
+  ODONTOPLANET - esboço do site (HTML, CSS e JS puros)
+  - data-tema: "normal" | "natal" | "ano-novo". É trocado sozinho pela data (script logo abaixo)
+    e também por ?tema=natal, ?tema=ano-novo ou ?tema=normal no endereço.
+  - data-depoimentos: "sim" mostra o carrossel de depoimentos; "nao" esconde o carrossel
+    e mostra só o bloco "Nota 4,9 no Google" (ver a seção DEPOIMENTOS mais abaixo).
+-->
+<html lang="pt-BR" data-tema="normal" data-depoimentos="sim">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Odontoplanet | Odontopediatra em Caieiras - Dra. Paloma de Villio</title>
+  <meta name="description" content="Odontopediatra em Caieiras/SP: dentista infantil para bebês e crianças. Primeira consulta, prevenção e limpeza, tratamento de cárie e mais. Agende pelo WhatsApp.">
+  <link rel="canonical" href="https://lyleproject.github.io/odontoplanet-esboco/">
+  <meta name="theme-color" content="#EAF4FF">
+
+  <!-- Prévia do link (WhatsApp, Instagram, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Odontoplanet">
+  <meta property="og:title" content="Odontoplanet | Odontopediatra em Caieiras">
+  <meta property="og:description" content="Um consultório feito para os pequenos, com paciência, carinho e muita explicação para os pais. Agende pelo WhatsApp.">
+  <meta property="og:url" content="https://lyleproject.github.io/odontoplanet-esboco/">
+  <meta property="og:image" content="https://lyleproject.github.io/odontoplanet-esboco/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dra. Paloma de Villio em atendimento no Odontoplanet, odontopediatria em Caieiras">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Versão de época: definida antes de desenhar a página, para não piscar -->
+  <script>
+    (function () {
+      var raiz = document.documentElement;
+      var nomes = { 'natal': 'natal', 'ano-novo': 'ano-novo', 'anonovo': 'ano-novo', 'normal': 'normal' };
+      var cores = { 'natal': '#0B5A43', 'ano-novo': '#0F2247', 'normal': '#EAF4FF' };
+
+      // Natal: 20/11 a 25/12 | Ano Novo: 26/12 a 31/12 | Normal: o resto do ano
+      function temaPorData(mes, dia) {
+        if ((mes === 11 && dia >= 20) || (mes === 12 && dia <= 25)) return 'natal';
+        if (mes === 12 && dia >= 26) return 'ano-novo';
+        return 'normal';
+      }
+      function hojeEmSaoPaulo() {
+        var agora = new Date(), mes = agora.getMonth() + 1, dia = agora.getDate();
+        try {
+          var partes = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', month: 'numeric', day: 'numeric' }).formatToParts(agora);
+          for (var i = 0; i < partes.length; i++) {
+            if (partes[i].type === 'month') mes = +partes[i].value;
+            if (partes[i].type === 'day') dia = +partes[i].value;
+          }
+        } catch (e) {}
+        return { mes: mes, dia: dia };
+      }
+      function parametro(nome) {
+        var m = new RegExp('[?&]' + nome + '=([^&#]*)').exec(location.search);
+        return m ? decodeURIComponent(m[1]).toLowerCase() : null;
+      }
+      function aplicarTema(tema) {
+        raiz.setAttribute('data-tema', tema);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', cores[tema]);
+      }
+
+      var hoje = hojeEmSaoPaulo();
+      var temaDaData = temaPorData(hoje.mes, hoje.dia);
+      var pedido = nomes[parametro('tema')];
+      aplicarTema(pedido || temaDaData);
+
+      var depo = parametro('depoimentos');
+      if (depo === 'nao' || depo === 'sim') raiz.setAttribute('data-depoimentos', depo);
+
+      window.Odontoplanet = { temaPorData: temaPorData, temaDaData: temaDaData, aplicarTema: aplicarTema };
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "@id": "https://lyleproject.github.io/odontoplanet-esboco/#consultorio",
+    "name": "Odontoplanet - Odontopediatria",
+    "description": "Consultório de odontopediatria da Dra. Paloma de Villio em Caieiras/SP: primeira consulta e avaliação, prevenção e limpeza, tratamento de cárie, atendimento a bebês e atendimento com anestesista.",
+    "url": "https://lyleproject.github.io/odontoplanet-esboco/",
+    "image": "https://lyleproject.github.io/odontoplanet-esboco/og.jpg",
+    "telephone": "+55-11-94369-0214",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Prof. Carvalho Pinto, 220 - 1º andar - Centro",
+      "addressLocality": "Caieiras",
+      "addressRegion": "SP",
+      "postalCode": "07700-210",
+      "addressCountry": "BR"
+    },
+    "areaServed": { "@type": "City", "name": "Caieiras" },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:30",
+        "closes": "18:00"
+      }
+    ],
+    "employee": {
+      "@type": "Person",
+      "name": "Paloma de Villio",
+      "honorificPrefix": "Dra.",
+      "jobTitle": "Odontopediatra"
+    },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Av.%20Prof.%20Carvalho%20Pinto%2C%20220%20-%20Centro%2C%20Caieiras%20-%20SP%2C%2007700-210",
+    "sameAs": [
+      "https://www.instagram.com/dra.palomavillio/",
+      "https://www.instagram.com/odontoplanet.oficial/"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Ícones e ilustrações vetoriais usados na página -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="c-logo"><circle cx="41" cy="43" r="16"/></clipPath>
+      <clipPath id="c-ic-planeta"><circle cx="24" cy="24" r="12"/></clipPath>
+      <clipPath id="c-ic-foguete"><path d="M24,4 C32,11 33.5,23 31,36 L17,36 C14.5,23 16,11 24,4 Z"/></clipPath>
+      <clipPath id="c-logo-foguete"><path d="M0,-25 C10,-16 12,-2 9.5,17 L-9.5,17 C-12,-2 -10,-16 0,-25 Z"/></clipPath>
+    </defs>
+
+    <!-- Logo: foguete + planeta com anel -->
+    <symbol id="logo-simbolo" viewBox="0 0 72 72">
+      <g transform="rotate(-18 41 43)"><ellipse cx="41" cy="43" rx="29" ry="8.5" fill="none" stroke="#FFCF4A" stroke-width="5"/></g>
+      <circle cx="41" cy="43" r="16" fill="#F0607F"/>
+      <g clip-path="url(#c-logo)">
+        <path d="M23,36 q4.5,-4 9,0 t9,0 t9,0 t9,0 v5 q-4.5,4 -9,0 t-9,0 t-9,0 t-9,0 z" fill="#FFB7C5"/>
+        <path d="M23,45 q4.5,-4 9,0 t9,0 t9,0 t9,0 v5 q-4.5,4 -9,0 t-9,0 t-9,0 t-9,0 z" fill="#B9A3F0"/>
+        <path d="M23,54 q4.5,-4 9,0 t9,0 t9,0 t9,0 v5 q-4.5,4 -9,0 t-9,0 t-9,0 t-9,0 z" fill="#8CC0F6"/>
+      </g>
+      <g transform="rotate(-18 41 43)"><path d="M12,43 A29,8.5 0 0 0 70,43" fill="none" stroke="#FFCF4A" stroke-width="5" stroke-linecap="round"/></g>
+      <g transform="translate(21 25) rotate(34) scale(.84)">
+        <path d="M-5.5,17 Q0,33 5.5,17 Z" fill="#FFB02E"/>
+        <path d="M-9.5,5 L-19,21 L-9.5,17 Z" fill="#F0607F"/>
+        <path d="M9.5,5 L19,21 L9.5,17 Z" fill="#F0607F"/>
+        <path d="M0,-25 C10,-16 12,-2 9.5,17 L-9.5,17 C-12,-2 -10,-16 0,-25 Z" fill="#7FB0EC"/>
+        <rect x="-14" y="-27" width="28" height="15" fill="#F0607F" clip-path="url(#c-logo-foguete)"/>
+        <circle cx="0" cy="-1" r="5.4" fill="#fff"/>
+        <circle cx="0" cy="-1" r="3" fill="#2B6CC4"/>
+      </g>
+      <path d="M58,9 l1.5,3.7 3.7,1.5 -3.7,1.5 -1.5,3.7 -1.5,-3.7 -3.7,-1.5 3.7,-1.5z" fill="#FFCF4A"/>
+      <path d="M9,54 l1,2.5 2.5,1 -2.5,1 -1,2.5 -1,-2.5 -2.5,-1 2.5,-1z" fill="#8CC0F6"/>
+    </symbol>
+
+    <!-- Ícones de interface -->
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.2l-5.9 3.2 1.2-6.6-4.9-4.6 6.7-.9z"/></symbol>
+    <symbol id="i-brilho" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5C11.1 16.9 7.1 12.9 1.5 12 7.1 11.1 11.1 7.1 12 1.5z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7-6.3-7-11.7a7 7 0 0 1 14 0c0 5.4-7 11.7-7 11.7z"/><circle cx="12" cy="9.7" r="2.6"/></g></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></g></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron-e" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chevron-d" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-ampliar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-rota" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20.5 3.5L3.5 10.6l7 2.9 2.9 7z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/></g><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-dente" viewBox="0 0 24 24"><path fill="currentColor" d="M7.6 2.5C5 2.5 3.4 4.6 3.4 7.3c0 2 .7 3.3 1.2 5.3.5 2 .6 4.2 1.2 6.3.3 1.2.9 2.6 1.9 2.6 1.3 0 1.5-1.9 1.8-3.6.3-1.6.8-3 2.5-3s2.2 1.4 2.5 3c.3 1.7.5 3.6 1.8 3.6 1 0 1.6-1.4 1.9-2.6.6-2.1.7-4.3 1.2-6.3.5-2 1.2-3.3 1.2-5.3 0-2.7-1.6-4.8-4.2-4.8-1.9 0-2.8 1-4.4 1s-2.5-1-4.4-1z"/></symbol>
+    <symbol id="i-coracao" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.8S3.5 15.7 3.5 9.6A4.6 4.6 0 0 1 12 7.2a4.6 4.6 0 0 1 8.5 2.4c0 6.1-8.5 11.2-8.5 11.2z"/></symbol>
+    <symbol id="i-aspas" viewBox="0 0 32 24"><path fill="currentColor" d="M0 24V13.5C0 5.8 4.2 1.3 12 0l1.3 3.6C9.3 4.8 7.3 7.3 7 11h6v13H0zm18 0V13.5C18 5.8 22.2 1.3 30 0l1.3 3.6c-4 1.2-6 3.7-6.3 7.4h6v13H18z"/></symbol>
+    <symbol id="i-fogo" viewBox="-40 -40 80 80"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M11,0H26M9.5,5.5L22.5,13M5.5,9.5L13,22.5M0,11V26M-5.5,9.5L-13,22.5M-9.5,5.5L-22.5,13M-11,0H-26M-9.5,-5.5L-22.5,-13M-5.5,-9.5L-13,-22.5M0,-11V-26M5.5,-9.5L13,-22.5M9.5,-5.5L22.5,-13"/><g fill="currentColor"><circle cx="32.8" cy="8.8" r="1.7"/><circle cx="8.8" cy="32.8" r="1.7"/><circle cx="-24" cy="24" r="1.7"/><circle cx="-32.8" cy="-8.8" r="1.7"/><circle cx="-8.8" cy="-32.8" r="1.7"/><circle cx="24" cy="-24" r="1.7"/></g></symbol>
+    <symbol id="i-floco" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 5.5l-2-2M12 5.5l2-2M12 18.5l-2 2M12 18.5l2 2M6.4 8.8L3.7 9.5M6.4 8.8L5.7 6.1M17.6 15.2l2.7-.7M17.6 15.2l.7 2.7M17.6 8.8l2.7.7M17.6 8.8l.7-2.7M6.4 15.2l-2.7-.7M6.4 15.2l-.7 2.7"/></symbol>
+
+    <!-- Ícones espaciais (seções "Para quem é" e "Tratamentos") -->
+    <symbol id="ic-lua" viewBox="0 0 48 48">
+      <path d="M24.070,8 A16,16 0 1 0 39.160,29.120 A13,13 0 0 1 24.070,8 Z" fill="#FFCF4A"/>
+      <circle cx="17" cy="24" r="2.4" fill="#F7B928"/><circle cx="22.5" cy="33" r="1.7" fill="#F7B928"/><circle cx="14.5" cy="31.5" r="1.2" fill="#F7B928"/>
+      <path d="M36,7 l1.7,4.3 4.3,1.7 -4.3,1.7 -1.7,4.3 -1.7,-4.3 -4.3,-1.7 4.3,-1.7z" fill="#F0607F"/>
+      <path d="M41,34 l1,2.5 2.5,1 -2.5,1 -1,2.5 -1,-2.5 -2.5,-1 2.5,-1z" fill="#7FB0EC"/>
+    </symbol>
+    <symbol id="ic-foguete" viewBox="0 0 48 48">
+      <g transform="rotate(40 24 24)">
+        <path d="M19.5,36 Q24,48 28.5,36 Z" fill="#FFB02E"/>
+        <path d="M17,25 L9,39 L17,36 Z" fill="#F0607F"/><path d="M31,25 L39,39 L31,36 Z" fill="#F0607F"/>
+        <path d="M24,4 C32,11 33.5,23 31,36 L17,36 C14.5,23 16,11 24,4 Z" fill="#7FB0EC"/>
+        <rect x="12" y="2" width="24" height="13" fill="#F0607F" clip-path="url(#c-ic-foguete)"/>
+        <circle cx="24" cy="22.5" r="5" fill="#fff"/><circle cx="24" cy="22.5" r="2.8" fill="#2B6CC4"/>
+      </g>
+    </symbol>
+    <symbol id="ic-bandeira" viewBox="0 0 48 48">
+      <path d="M4,44 A20,20 0 0 1 44,44 Z" fill="#7FB0EC"/>
+      <circle cx="14" cy="38" r="3" fill="#5F97DC"/><circle cx="33" cy="40" r="2.2" fill="#5F97DC"/><circle cx="25" cy="34" r="1.5" fill="#5F97DC"/>
+      <path d="M22,26 V7" fill="none" stroke="#16306A" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M23.3,7.5 L38,11.5 L23.3,17.5 Z" fill="#F0607F"/>
+      <path d="M40,22 l1.3,3.2 3.2,1.3 -3.2,1.3 -1.3,3.2 -1.3,-3.2 -3.2,-1.3 3.2,-1.3z" fill="#FFCF4A"/>
+      <path d="M9,12 l1,2.5 2.5,1 -2.5,1 -1,2.5 -1,-2.5 -2.5,-1 2.5,-1z" fill="#FFCF4A"/>
+    </symbol>
+    <symbol id="ic-telescopio" viewBox="0 0 48 48">
+      <path d="M24,27 L15,43 M24,27 L33,43 M24,27 V43" fill="none" stroke="#16306A" stroke-width="2.6" stroke-linecap="round"/>
+      <g transform="rotate(-28 24 24)">
+        <rect x="4" y="21" width="7" height="6" rx="2" fill="#16306A"/>
+        <rect x="9" y="18.5" width="24" height="11" rx="3.5" fill="#7FB0EC"/>
+        <rect x="31" y="16" width="9" height="16" rx="3.5" fill="#F0607F"/>
+      </g>
+      <circle cx="24" cy="27" r="3" fill="#FFCF4A"/>
+      <path d="M41,6 l1.3,3.2 3.2,1.3 -3.2,1.3 -1.3,3.2 -1.3,-3.2 -3.2,-1.3 3.2,-1.3z" fill="#FFCF4A"/>
+    </symbol>
+    <symbol id="ic-brilhos" viewBox="0 0 48 48">
+      <path d="M21,9 C22.6,20 27,24.4 38,26 C27,27.6 22.6,32 21,43 C19.4,32 15,27.6 4,26 C15,24.4 19.4,20 21,9 Z" fill="#FFCF4A"/>
+      <path d="M37,4 C37.8,9.5 39.5,11.2 45,12 C39.5,12.8 37.8,14.5 37,20 C36.2,14.5 34.5,12.8 29,12 C34.5,11.2 36.2,9.5 37,4 Z" fill="#F0607F"/>
+      <path d="M39,31 C39.5,34.7 40.3,35.5 44,36 C40.3,36.5 39.5,37.3 39,41 C38.5,37.3 37.7,36.5 34,36 C37.7,35.5 38.5,34.7 39,31 Z" fill="#7FB0EC"/>
+    </symbol>
+    <symbol id="ic-planeta" viewBox="0 0 48 48">
+      <g transform="rotate(-20 24 24)"><ellipse cx="24" cy="24" rx="21" ry="6" fill="none" stroke="#FFCF4A" stroke-width="3.6"/></g>
+      <circle cx="24" cy="24" r="12" fill="#F0607F"/>
+      <g clip-path="url(#c-ic-planeta)">
+        <path d="M10,19 q3.5,-3 7,0 t7,0 t7,0 t7,0 v4 q-3.5,3 -7,0 t-7,0 t-7,0 t-7,0 z" fill="#FFB7C5"/>
+        <path d="M10,27 q3.5,-3 7,0 t7,0 t7,0 t7,0 v4 q-3.5,3 -7,0 t-7,0 t-7,0 t-7,0 z" fill="#B9A3F0"/>
+      </g>
+      <g transform="rotate(-20 24 24)"><path d="M3,24 A21,6 0 0 0 45,24" fill="none" stroke="#FFCF4A" stroke-width="3.6" stroke-linecap="round"/></g>
+      <path d="M40,5 l1.2,3 3,1.2 -3,1.2 -1.2,3 -1.2,-3 -3,-1.2 3,-1.2z" fill="#7FB0EC"/>
+    </symbol>
+    <symbol id="ic-capacete" viewBox="0 0 48 48">
+      <path d="M35,11 L40,5" fill="none" stroke="#16306A" stroke-width="2.2" stroke-linecap="round"/><circle cx="40.5" cy="4.5" r="2.6" fill="#FFCF4A"/>
+      <rect x="13" y="34" width="22" height="9" rx="4.5" fill="#F0607F"/>
+      <circle cx="24" cy="22" r="16" fill="#EEF5FF" stroke="#7FB0EC" stroke-width="2.6"/>
+      <rect x="12.5" y="14" width="23" height="17" rx="8.5" fill="#16306A"/>
+      <path d="M17,20.5 Q19,17.5 23,17" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+      <path d="M29,22 l.9,2.1 2.1,.9 -2.1,.9 -.9,2.1 -.9,-2.1 -2.1,-.9 2.1,-.9z" fill="#FFCF4A"/>
+    </symbol>
+    <symbol id="ic-cometa" viewBox="0 0 48 48">
+      <path d="M26,22 L6,42" fill="none" stroke="#F0607F" stroke-width="4" stroke-linecap="round"/>
+      <path d="M20,17 L8,29" fill="none" stroke="#7FB0EC" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M31,28 L19,40" fill="none" stroke="#7FB0EC" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M32,3 C33.3,11.5 36.5,14.7 45,16 C36.5,17.3 33.3,20.5 32,29 C30.7,20.5 27.5,17.3 19,16 C27.5,14.7 30.7,11.5 32,3 Z" fill="#FFCF4A"/>
+      <path d="M42,31 l1,2.5 2.5,1 -2.5,1 -1,2.5 -1,-2.5 -2.5,-1 2.5,-1z" fill="#F0607F"/>
+    </symbol>
+  </svg>
+
+  <!-- ===== FAIXA DE ÉPOCA (só aparece no Natal e no Ano Novo) ===== -->
+  <p class="faixa-epoca faixa-natal so-natal">
+    <svg aria-hidden="true"><use href="#i-brilho"/></svg>
+    <span>Feliz Natal do Odontoplanet</span>
+    <svg aria-hidden="true"><use href="#i-brilho"/></svg>
+  </p>
+  <p class="faixa-epoca faixa-ano-novo so-ano-novo">
+    <svg aria-hidden="true"><use href="#i-brilho"/></svg>
+    <span>Feliz Ano Novo</span>
+    <svg aria-hidden="true"><use href="#i-brilho"/></svg>
+  </p>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="topo" id="topo">
+    <div class="container topo-linha">
+      <a class="marca" href="#inicio" aria-label="Odontoplanet Odontopediatria: voltar ao início">
+        <svg class="marca-simbolo" viewBox="0 0 72 72" aria-hidden="true"><use href="#logo-simbolo"/></svg>
+        <span class="marca-texto">
+          <span class="marca-nome"><span>Odonto</span><span>planet</span></span>
+          <span class="marca-sub">Odontopediatria</span>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Seções do site">
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#dra-paloma">Dra. Paloma</a>
+        <a href="#consultorio">Consultório</a>
+        <a href="#depoimentos">Avaliações</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn btn-whats btn-p topo-cta" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        <span>Agendar</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===== 1. TOPO ===== -->
+    <section class="hero" id="inicio" aria-labelledby="t-hero">
+      <div class="hero-ceu" aria-hidden="true">
+        <div class="luzes so-natal"></div>
+        <svg class="estrela e1"><use href="#i-brilho"/></svg>
+        <svg class="estrela e2"><use href="#i-brilho"/></svg>
+        <svg class="estrela e3"><use href="#i-brilho"/></svg>
+        <svg class="estrela e4"><use href="#i-brilho"/></svg>
+        <svg class="estrela e5"><use href="#i-brilho"/></svg>
+        <svg class="estrela e6"><use href="#i-brilho"/></svg>
+        <svg class="estrela e7"><use href="#i-brilho"/></svg>
+        <span class="ponto-ceu p1"></span><span class="ponto-ceu p2"></span><span class="ponto-ceu p3"></span><span class="ponto-ceu p4"></span><span class="ponto-ceu p5"></span>
+        <div class="neve so-natal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <svg class="fogo f1 so-ano-novo"><use href="#i-fogo"/></svg>
+        <svg class="fogo f2 so-ano-novo"><use href="#i-fogo"/></svg>
+        <svg class="fogo f3 so-ano-novo"><use href="#i-fogo"/></svg>
+        <div class="confete so-ano-novo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="container hero-grade">
+        <div class="hero-texto">
+          <p class="selo">
+            <svg aria-hidden="true"><use href="#i-pin"/></svg>
+            Centro de Caieiras/SP
+          </p>
+          <h1 id="t-hero">Odontopediatria <span class="h1-destaque">em Caieiras</span></h1>
+          <p class="hero-sub">Um consultório feito para os pequenos, com paciência, carinho e muita explicação para os pais.</p>
+          <div class="hero-acoes">
+            <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Agendar pelo WhatsApp
+            </a>
+            <a class="btn btn-contorno" href="#consultorio">
+              Conhecer o consultório
+              <svg aria-hidden="true"><use href="#i-seta"/></svg>
+            </a>
+          </div>
+          <p class="hero-nota">
+            <svg aria-hidden="true"><use href="#i-relogio"/></svg>
+            Segunda a sexta, das 9h30 às 18h
+          </p>
+        </div>
+
+        <!-- Ilustração: planeta com anel e foguete (tema espaço genérico, sem personagens) -->
+        <div class="hero-arte" aria-hidden="true">
+          <svg class="cena" viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g-planeta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9DB1"/><stop offset="1" stop-color="#EA5077"/></linearGradient>
+              <linearGradient id="g-anel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE08A"/><stop offset=".55" stop-color="#FFCF4A"/><stop offset="1" stop-color="#F7B928"/></linearGradient>
+              <linearGradient id="g-foguete" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9CBF5"/><stop offset="1" stop-color="#6FA3E6"/></linearGradient>
+              <clipPath id="c-planeta"><circle cx="300" cy="250" r="104"/></clipPath>
+              <clipPath id="c-foguete"><path d="M0,-62 C24,-40 28,-4 22,44 L-22,44 C-28,-4 -24,-40 0,-62 Z"/></clipPath>
+            </defs>
+
+            <circle cx="300" cy="250" r="158" fill="#fff" opacity=".4"/>
+            <path class="cena-rota" d="M14,416 C96,352 54,236 120,176" fill="none" stroke="#7FB0EC" stroke-width="3.5" stroke-dasharray="1 13" stroke-linecap="round"/>
+
+            <!-- planeta pequeno -->
+            <g class="cena-lua">
+              <circle cx="452" cy="78" r="30" fill="#8CC0F6"/>
+              <circle cx="441" cy="70" r="7.5" fill="#6FA9EC"/><circle cx="463" cy="90" r="5" fill="#6FA9EC"/><circle cx="458" cy="64" r="3" fill="#6FA9EC"/>
+              <path d="M452,48 a30,30 0 0 1 0,60 a40,40 0 0 0 0,-60z" fill="#16306A" opacity=".08"/>
+            </g>
+
+            <!-- planeta principal -->
+            <g class="cena-planeta">
+              <g transform="rotate(-16 300 250)"><ellipse cx="300" cy="250" rx="186" ry="44" fill="none" stroke="url(#g-anel)" stroke-width="15"/></g>
+              <circle cx="300" cy="250" r="104" fill="url(#g-planeta)"/>
+              <g clip-path="url(#c-planeta)">
+                <path d="M180,206 q30,-18 60,0 t60,0 t60,0 t60,0 v26 q-30,18 -60,0 t-60,0 t-60,0 t-60,0 z" fill="#FFC6D1"/>
+                <path d="M180,260 q30,-18 60,0 t60,0 t60,0 t60,0 v24 q-30,18 -60,0 t-60,0 t-60,0 t-60,0 z" fill="#B9A3F0"/>
+                <path d="M180,310 q30,-18 60,0 t60,0 t60,0 t60,0 v24 q-30,18 -60,0 t-60,0 t-60,0 t-60,0 z" fill="#8CC0F6"/>
+                <path d="M300,146 a104,104 0 0 1 0,208 a150,150 0 0 0 0,-208z" fill="#16306A" opacity=".08"/>
+                <ellipse cx="254" cy="192" rx="36" ry="17" fill="#fff" opacity=".38" transform="rotate(-32 254 192)"/>
+              </g>
+              <g transform="rotate(-16 300 250)"><path d="M114,250 A186,44 0 0 0 486,250" fill="none" stroke="url(#g-anel)" stroke-width="15" stroke-linecap="round"/></g>
+
+              <!-- Natal: gorro no planeta -->
+              <g class="so-natal" transform="translate(271 151) rotate(-16)">
+                <path d="M-48,8 C-44,-50 -6,-86 40,-78 C66,-73 82,-52 84,-26 C74,-44 60,-50 50,-40 C42,-30 46,-12 48,8 Q0,-14 -48,8 Z" fill="#D93A4E"/>
+                <path d="M40,-78 C66,-73 82,-52 84,-26 C74,-44 60,-50 50,-40 C56,-56 52,-70 40,-78 Z" fill="#B92B40"/>
+                <path d="M-56,12 Q0,-14 56,12 Q61,22 55,31 Q0,6 -55,31 Q-61,22 -56,12 Z" fill="#fff"/>
+                <circle cx="86" cy="-21" r="13" fill="#fff"/>
+              </g>
+            </g>
+
+            <!-- foguete -->
+            <g class="cena-foguete">
+              <g transform="translate(138 150) rotate(38)">
+                <path class="cena-chama" d="M-12,44 Q0,96 12,44 Z" fill="#FFCF4A"/>
+                <path class="cena-chama" d="M-6,44 Q0,72 6,44 Z" fill="#FF8A5B"/>
+                <path d="M-22,12 L-46,54 L-22,42 Z" fill="#F0607F"/>
+                <path d="M22,12 L46,54 L22,42 Z" fill="#F0607F"/>
+                <path d="M0,-62 C24,-40 28,-4 22,44 L-22,44 C-28,-4 -24,-40 0,-62 Z" fill="url(#g-foguete)"/>
+                <g clip-path="url(#c-foguete)">
+                  <rect x="-32" y="-66" width="64" height="37" fill="#F0607F"/>
+                  <rect x="-32" y="29" width="64" height="7" fill="#fff" opacity=".5"/>
+                  <rect x="8" y="-66" width="24" height="112" fill="#16306A" opacity=".07"/>
+                </g>
+                <circle cx="0" cy="-3" r="13" fill="#fff"/>
+                <circle cx="0" cy="-3" r="8.5" fill="#2B6CC4"/>
+                <circle cx="-2.8" cy="-5.8" r="2.6" fill="#fff" opacity=".75"/>
+              </g>
+            </g>
+
+            <!-- estrelas da cena -->
+            <path class="cena-estrela" d="M214,44 C215.5,54 219.5,58 229.5,59.5 C219.5,61 215.5,65 214,75 C212.5,65 208.5,61 198.5,59.5 C208.5,58 212.5,54 214,44 Z" fill="#FFCF4A"/>
+            <path class="cena-estrela" d="M474,196 C475,202.5 477.5,205 484,206 C477.5,207 475,209.5 474,216 C473,209.5 470.5,207 464,206 C470.5,205 473,202.5 474,196 Z" fill="#fff"/>
+            <path class="cena-estrela" d="M70,262 C71,268.5 73.5,271 80,272 C73.5,273 71,275.5 70,282 C69,275.5 66.5,273 60,272 C66.5,271 69,268.5 70,262 Z" fill="#fff"/>
+            <path class="cena-estrela" d="M438,372 C439.3,380.5 442.5,383.7 451,385 C442.5,386.3 439.3,389.5 438,398 C436.7,389.5 433.5,386.3 425,385 C433.5,383.7 436.7,380.5 438,372 Z" fill="#FFCF4A"/>
+            <circle cx="360" cy="52" r="4" fill="#fff"/><circle cx="40" cy="120" r="3.5" fill="#FFCF4A"/><circle cx="170" cy="392" r="4" fill="#F0607F" opacity=".7"/><circle cx="498" cy="300" r="3" fill="#F0607F" opacity=".7"/>
+
+            <!-- Ano Novo: fogos dourados na cena -->
+            <g class="so-ano-novo cena-fogos" fill="none" stroke="#E0AE3C" stroke-width="3" stroke-linecap="round">
+              <g transform="translate(66 70)"><path d="M11,0H26M9.5,5.5L22.5,13M5.5,9.5L13,22.5M0,11V26M-5.5,9.5L-13,22.5M-9.5,5.5L-22.5,13M-11,0H-26M-9.5,-5.5L-22.5,-13M-5.5,-9.5L-13,-22.5M0,-11V-26M5.5,-9.5L13,-22.5M9.5,-5.5L22.5,-13"/></g>
+              <g transform="translate(472 330) scale(.8)"><path d="M11,0H26M9.5,5.5L22.5,13M5.5,9.5L13,22.5M0,11V26M-5.5,9.5L-13,22.5M-9.5,5.5L-22.5,13M-11,0H-26M-9.5,-5.5L-22.5,-13M-5.5,-9.5L-13,-22.5M0,-11V-26M5.5,-9.5L13,-22.5M9.5,-5.5L22.5,-13"/></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <svg class="onda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,54 C220,104 420,6 720,34 C1010,60 1200,104 1440,44 L1440,90 L0,90 Z" fill="#fff"/></svg>
+    </section>
+
+    <!-- ===== 2. FAIXA DE CONFIANÇA ===== -->
+    <section class="confianca" aria-label="Por que os pais confiam no Odontoplanet">
+      <ul class="container confianca-lista">
+        <li>
+          <span class="confianca-ico tom-amarelo" aria-hidden="true"><svg><use href="#i-estrela"/></svg></span>
+          <span class="confianca-texto"><strong>4,9 no Google</strong><small>61 avaliações</small></span>
+        </li>
+        <li>
+          <span class="confianca-ico tom-azul" aria-hidden="true"><svg><use href="#i-dente"/></svg></span>
+          <span class="confianca-texto"><strong>Odontopediatra</strong><small>CRO/SP 148198</small></span>
+        </li>
+        <li>
+          <span class="confianca-ico tom-coral" aria-hidden="true"><svg><use href="#i-coracao"/></svg></span>
+          <span class="confianca-texto"><strong>Espaço pensado para crianças</strong></span>
+        </li>
+        <li>
+          <span class="confianca-ico tom-verde" aria-hidden="true"><svg><use href="#i-whatsapp"/></svg></span>
+          <span class="confianca-texto"><strong>Atendimento pelo WhatsApp</strong></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== CHAMADA DE ÉPOCA: NATAL (20/11 a 25/12) ===== -->
+    <section class="epoca so-natal" aria-labelledby="t-natal">
+      <div class="container">
+        <div class="epoca-cartao epoca-natal revelar">
+          <div class="epoca-arte" aria-hidden="true">
+            <svg viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+              <path d="M80,0 V44" stroke="#E8C766" stroke-width="2.5" fill="none"/>
+              <rect x="70" y="42" width="20" height="13" rx="3" fill="#E8C766"/>
+              <g transform="rotate(-16 80 106)"><ellipse cx="80" cy="106" rx="66" ry="15" fill="none" stroke="#E8C766" stroke-width="6"/></g>
+              <circle cx="80" cy="106" r="46" fill="#D93A4E"/>
+              <path d="M40,90 q10,-7 20,0 t20,0 t20,0 t20,0 v11 q-10,7 -20,0 t-20,0 t-20,0 t-20,0 z" fill="#fff" opacity=".28"/>
+              <path d="M40,116 q10,-7 20,0 t20,0 t20,0 t20,0 v9 q-10,7 -20,0 t-20,0 t-20,0 t-20,0 z" fill="#fff" opacity=".16"/>
+              <ellipse cx="62" cy="84" rx="13" ry="7" fill="#fff" opacity=".35" transform="rotate(-32 62 84)"/>
+              <g transform="rotate(-16 80 106)"><path d="M14,106 A66,15 0 0 0 146,106" fill="none" stroke="#E8C766" stroke-width="6" stroke-linecap="round"/></g>
+              <path d="M22,28 C23,35 25.5,37.5 32,38.5 C25.5,39.5 23,42 22,49 C21,42 18.5,39.5 12,38.5 C18.5,37.5 21,35 22,28 Z" fill="#E8C766"/>
+              <path d="M140,20 C140.7,25 142.5,26.8 147.5,27.5 C142.5,28.2 140.7,30 140,35 C139.3,30 137.5,28.2 132.5,27.5 C137.5,26.8 139.3,25 140,20 Z" fill="#fff" opacity=".8"/>
+            </svg>
+          </div>
+          <div class="epoca-texto">
+            <p class="olho olho-claro"><svg aria-hidden="true"><use href="#i-brilho"/></svg>Especial de Natal</p>
+            <h2 id="t-natal">Sorrisos prontos para as festas: agende a consulta do seu pequeno</h2>
+            <p>Fale com a recepção pelo WhatsApp e escolha um horário que funcione para a família.</p>
+            <a class="btn btn-claro" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20filho." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Agendar pelo WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CHAMADA DE ÉPOCA: ANO NOVO (26/12 a 31/12) ===== -->
+    <section class="epoca so-ano-novo" aria-labelledby="t-ano-novo">
+      <div class="container">
+        <div class="epoca-cartao epoca-ano-novo revelar">
+          <div class="epoca-arte" aria-hidden="true">
+            <svg viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+              <g fill="none" stroke="#E8C766" stroke-width="3" stroke-linecap="round">
+                <g transform="translate(58 62) scale(1.5)"><path d="M11,0H26M9.5,5.5L22.5,13M5.5,9.5L13,22.5M0,11V26M-5.5,9.5L-13,22.5M-9.5,5.5L-22.5,13M-11,0H-26M-9.5,-5.5L-22.5,-13M-5.5,-9.5L-13,-22.5M0,-11V-26M5.5,-9.5L13,-22.5M9.5,-5.5L22.5,-13"/></g>
+                <g transform="translate(122 118) scale(.9)" stroke="#F3DFA2"><path d="M11,0H26M9.5,5.5L22.5,13M5.5,9.5L13,22.5M0,11V26M-5.5,9.5L-13,22.5M-9.5,5.5L-22.5,13M-11,0H-26M-9.5,-5.5L-22.5,-13M-5.5,-9.5L-13,-22.5M0,-11V-26M5.5,-9.5L13,-22.5M9.5,-5.5L22.5,-13"/></g>
+                <path d="M58,168 C60,140 58,122 58,108" stroke-dasharray="1 9"/>
+              </g>
+              <circle cx="58" cy="62" r="6" fill="#E8C766"/>
+              <path d="M128,30 C129,37 131.5,39.5 138,40.5 C131.5,41.5 129,44 128,51 C127,44 124.5,41.5 118,40.5 C124.5,39.5 127,37 128,30 Z" fill="#E8C766"/>
+              <path d="M22,128 C22.7,133 24.5,134.8 29.5,135.5 C24.5,136.2 22.7,138 22,143 C21.3,138 19.5,136.2 14.5,135.5 C19.5,134.8 21.3,133 22,128 Z" fill="#fff" opacity=".85"/>
+              <circle cx="104" cy="64" r="2.5" fill="#fff" opacity=".8"/><circle cx="24" cy="30" r="2.5" fill="#E8C766"/><circle cx="146" cy="78" r="2" fill="#E8C766"/>
+            </svg>
+          </div>
+          <div class="epoca-texto">
+            <p class="olho olho-claro"><svg aria-hidden="true"><use href="#i-brilho"/></svg>Começo de ano</p>
+            <h2 id="t-ano-novo">Comece o ano cuidando do sorriso do seu filho</h2>
+            <p>Fale com a recepção pelo WhatsApp e escolha um horário que funcione para a família.</p>
+            <a class="btn btn-claro" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20filho." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Agendar pelo WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. PARA QUEM É ===== -->
+    <section class="secao" id="para-quem" aria-labelledby="t-para-quem">
+      <div class="container">
+        <div class="cabecalho centro revelar">
+          <p class="olho"><svg aria-hidden="true"><use href="#i-brilho"/></svg>Para quem é</p>
+          <h2 id="t-para-quem">A primeira consulta pode ser uma experiência boa</h2>
+          <p class="lead">Quem procura dentista infantil em Caieiras encontra no Odontoplanet um consultório pensado para receber bebês, crianças e quem está chegando para a primeira consulta.</p>
+        </div>
+
+        <ul class="publico">
+          <li class="publico-item revelar" style="--i:0">
+            <span class="icone tom-amarelo" aria-hidden="true"><svg><use href="#ic-lua"/></svg></span>
+            <h3>Bebês</h3>
+            <p>Acompanhamento desde os primeiros dentinhos, com orientação para os pais sobre escovação e hábitos, como o uso da chupeta.</p>
+          </li>
+          <li class="publico-item revelar" style="--i:1">
+            <span class="icone tom-azul" aria-hidden="true"><svg><use href="#ic-foguete"/></svg></span>
+            <h3>Crianças</h3>
+            <p>Consultas no ritmo de cada criança, com tudo explicado em uma linguagem que ela entende.</p>
+          </li>
+          <li class="publico-item revelar" style="--i:2">
+            <span class="icone tom-coral" aria-hidden="true"><svg><use href="#ic-bandeira"/></svg></span>
+            <h3>Primeiras consultas</h3>
+            <p>Um primeiro encontro sem pressa: a criança conhece o consultório e os pais tiram todas as dúvidas.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 4. TRATAMENTOS ===== -->
+    <section class="secao secao-azul" id="tratamentos" aria-labelledby="t-tratamentos">
+      <div class="container">
+        <div class="cabecalho centro revelar">
+          <p class="olho"><svg aria-hidden="true"><use href="#i-brilho"/></svg>Tratamentos</p>
+          <h2 id="t-tratamentos">Cuidado para cada fase da infância</h2>
+          <p class="lead">Escolha um tratamento para falar com a recepção pelo WhatsApp.</p>
+        </div>
+
+        <div class="tratamentos">
+          <article class="trat revelar" style="--i:0">
+            <span class="icone tom-azul" aria-hidden="true"><svg><use href="#ic-telescopio"/></svg></span>
+            <h3>Primeira consulta e avaliação</h3>
+            <p>Uma conversa tranquila para conhecer a criança, avaliar os dentinhos e explicar tudo aos pais.</p>
+            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20a%20primeira%20consulta%20do%20meu%20filho." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span>Agendar pelo WhatsApp<span class="sr">: primeira consulta e avaliação</span></span>
+            </a>
+          </article>
+
+          <article class="trat revelar" style="--i:1">
+            <span class="icone tom-amarelo" aria-hidden="true"><svg><use href="#ic-brilhos"/></svg></span>
+            <h3>Prevenção e limpeza</h3>
+            <p>Limpeza e orientação de escovação para cuidar do sorriso no dia a dia.</p>
+            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20de%20preven%C3%A7%C3%A3o%20e%20limpeza%20para%20meu%20filho." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span>Agendar pelo WhatsApp<span class="sr">: prevenção e limpeza</span></span>
+            </a>
+          </article>
+
+          <article class="trat revelar" style="--i:2">
+            <span class="icone tom-coral" aria-hidden="true"><svg><use href="#ic-planeta"/></svg></span>
+            <h3>Tratamento de cárie</h3>
+            <p>Cuidado com paciência e explicação de cada etapa, para a criança e para os pais.</p>
+            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20tratamento%20de%20c%C3%A1rie." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span>Agendar pelo WhatsApp<span class="sr">: tratamento de cárie</span></span>
+            </a>
+          </article>
+
+          <article class="trat revelar" style="--i:0">
+            <span class="icone tom-amarelo" aria-hidden="true"><svg><use href="#ic-lua"/></svg></span>
+            <h3>Atendimento a bebês</h3>
+            <p>Acompanhamento desde os primeiros dentinhos, com orientação para a família.</p>
+            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20beb%C3%AA." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span>Agendar pelo WhatsApp<span class="sr">: atendimento a bebês</span></span>
+            </a>
+          </article>
+
+          <article class="trat revelar" style="--i:1">
+            <span class="icone tom-azul" aria-hidden="true"><svg><use href="#ic-capacete"/></svg></span>
+            <h3>Atendimento com anestesista</h3>
+            <p>Quando indicado, o procedimento é realizado com o acompanhamento de um médico anestesista.</p>
+            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20atendimento%20com%20anestesista." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span>Saber mais pelo WhatsApp<span class="sr">: atendimento com anestesista</span></span>
+            </a>
+          </article>
+
+          <article class="trat revelar" style="--i:2">
+            <span class="icone tom-coral" aria-hidden="true"><svg><use href="#ic-cometa"/></svg></span>
+            <h3>Tchau, chupeta</h3>
+            <p>Orientação para a família na hora de se despedir da chupeta.</p>
+            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Tchau%2C%20chupeta." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span>Saber mais pelo WhatsApp<span class="sr">: Tchau, chupeta</span></span>
+            </a>
+          </article>
+        </div>
+
+        <p class="aviso revelar">A indicação de cada tratamento é feita em consulta, depois da avaliação da criança.</p>
+      </div>
+    </section>
+
+    <!-- ===== 5. CONHEÇA A DRA. PALOMA ===== -->
+    <section class="secao" id="dra-paloma" aria-labelledby="t-dra">
+      <div class="container dra-grade">
+        <figure class="dra-foto revelar">
+          <picture>
+            <source type="image/webp" srcset="img/dra-paloma-480.webp 480w, img/dra-paloma-749.webp 749w" sizes="(min-width: 900px) 440px, (min-width: 560px) 460px, 90vw">
+            <img src="img/dra-paloma-749.jpg" srcset="img/dra-paloma-480.jpg 480w, img/dra-paloma-749.jpg 749w" sizes="(min-width: 900px) 440px, (min-width: 560px) 460px, 90vw" width="749" height="870" loading="lazy" decoding="async" alt="Dra. Paloma de Villio, de máscara e jaleco com estampa de foguetes e planetas, durante um atendimento no consultório">
+          </picture>
+          <figcaption class="dra-selo">
+            <svg aria-hidden="true"><use href="#i-dente"/></svg>
+            <span><strong>Odontopediatra</strong><small>CRO/SP 148198</small></span>
+          </figcaption>
+          <svg class="dra-enfeite" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-planeta"/></svg>
+        </figure>
+
+        <div class="dra-texto revelar" style="--i:1">
+          <p class="olho"><svg aria-hidden="true"><use href="#i-brilho"/></svg>Conheça a Dra. Paloma</p>
+          <h2 id="t-dra">Dra. Paloma de Villio</h2>
+          <p class="dra-cargo">Odontopediatra · CRO/SP 148198</p>
+          <p>A Dra. Paloma é a odontopediatra responsável pelo Odontoplanet. Nas avaliações do consultório, os pais destacam o mesmo jeito de atender: paciência com as crianças e clareza com os adultos.</p>
+          <p>Ela explica cada procedimento, tira as dúvidas com calma e respeita o tempo de cada criança.</p>
+          <ul class="marcas">
+            <li><svg aria-hidden="true"><use href="#i-brilho"/></svg>Paciência</li>
+            <li><svg aria-hidden="true"><use href="#i-brilho"/></svg>Carinho</li>
+            <li><svg aria-hidden="true"><use href="#i-brilho"/></svg>Explicações claras</li>
+          </ul>
+          <div class="dra-acoes">
+            <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Dra.%20Paloma." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Agendar com a Dra. Paloma
+            </a>
+            <a class="link-insta" href="https://www.instagram.com/dra.palomavillio/" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-instagram"/></svg>
+              @dra.palomavillio
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. O CONSULTÓRIO ===== -->
+    <section class="secao secao-azul" id="consultorio" aria-labelledby="t-consultorio">
+      <div class="container">
+        <div class="cabecalho centro revelar">
+          <p class="olho"><svg aria-hidden="true"><use href="#i-brilho"/></svg>O consultório</p>
+          <h2 id="t-consultorio">Um espaço para a criança ficar à vontade</h2>
+          <p class="lead">Do cantinho kids à TV no teto, cada detalhe foi pensado para os pequenos.</p>
+        </div>
+
+        <ul class="galeria">
+          <li class="galeria-item g-cantinho revelar" style="--i:0">
+            <button type="button" class="galeria-botao" data-ampliar data-img="img/consultorio-cantinho-kids-900" data-legenda="Cantinho kids, com desenhos para colorir e puffs coloridos">
+              <picture>
+                <source type="image/webp" srcset="img/consultorio-cantinho-kids-480.webp 480w, img/consultorio-cantinho-kids-900.webp 900w" sizes="(min-width: 900px) 520px, 92vw">
+                <img src="img/consultorio-cantinho-kids-900.jpg" srcset="img/consultorio-cantinho-kids-480.jpg 480w, img/consultorio-cantinho-kids-900.jpg 900w" sizes="(min-width: 900px) 520px, 92vw" width="900" height="700" loading="lazy" decoding="async" alt="Cantinho kids do Odontoplanet: bancada com desenhos para colorir, papel de parede de foguetes e três puffs coloridos">
+              </picture>
+              <span class="galeria-legenda">Cantinho kids</span>
+              <span class="galeria-zoom" aria-hidden="true"><svg><use href="#i-ampliar"/></svg></span>
+            </button>
+          </li>
+          <li class="galeria-item g-tv revelar" style="--i:1">
+            <button type="button" class="galeria-botao" data-ampliar data-img="img/consultorio-tv-no-teto-860" data-legenda="TV no teto, bem em cima da cadeira">
+              <picture>
+                <source type="image/webp" srcset="img/consultorio-tv-no-teto-480.webp 480w, img/consultorio-tv-no-teto-860.webp 860w" sizes="(min-width: 900px) 520px, 92vw">
+                <img src="img/consultorio-tv-no-teto-860.jpg" srcset="img/consultorio-tv-no-teto-480.jpg 480w, img/consultorio-tv-no-teto-860.jpg 860w" sizes="(min-width: 900px) 520px, 92vw" width="860" height="590" loading="lazy" decoding="async" alt="Televisão presa ao teto, acima da cadeira odontológica do consultório">
+              </picture>
+              <span class="galeria-legenda">TV no teto</span>
+              <span class="galeria-zoom" aria-hidden="true"><svg><use href="#i-ampliar"/></svg></span>
+            </button>
+          </li>
+          <li class="galeria-item g-dentes revelar" style="--i:0">
+            <button type="button" class="galeria-botao" data-ampliar data-img="img/consultorio-decoracao-dentes-900" data-legenda="Decoração de dentes na parede do consultório">
+              <picture>
+                <source type="image/webp" srcset="img/consultorio-decoracao-dentes-480.webp 480w, img/consultorio-decoracao-dentes-900.webp 900w" sizes="(min-width: 900px) 300px, 46vw">
+                <img src="img/consultorio-decoracao-dentes-900.jpg" srcset="img/consultorio-decoracao-dentes-480.jpg 480w, img/consultorio-decoracao-dentes-900.jpg 900w" sizes="(min-width: 900px) 300px, 46vw" width="900" height="1054" loading="lazy" decoding="async" alt="Parede do consultório decorada com dois dentes recortados, um rosa e um azul">
+              </picture>
+              <span class="galeria-legenda">Decoração de dentes</span>
+              <span class="galeria-zoom" aria-hidden="true"><svg><use href="#i-ampliar"/></svg></span>
+            </button>
+          </li>
+          <li class="galeria-item g-porta revelar" style="--i:1">
+            <button type="button" class="galeria-botao" data-ampliar data-img="img/consultorio-porta-548" data-legenda="A porta do consultório, no 1º andar">
+              <picture>
+                <source type="image/webp" srcset="img/consultorio-porta-360.webp 360w, img/consultorio-porta-548.webp 548w" sizes="(min-width: 900px) 300px, 46vw">
+                <img src="img/consultorio-porta-548.jpg" srcset="img/consultorio-porta-360.jpg 360w, img/consultorio-porta-548.jpg 548w" sizes="(min-width: 900px) 300px, 46vw" width="548" height="822" loading="lazy" decoding="async" alt="Porta de vidro do consultório com o logotipo do Odontoplanet, o Instagram e o WhatsApp">
+              </picture>
+              <span class="galeria-legenda">A porta do consultório</span>
+              <span class="galeria-zoom" aria-hidden="true"><svg><use href="#i-ampliar"/></svg></span>
+            </button>
+          </li>
+          <li class="galeria-nota revelar" style="--i:2">
+            <svg class="galeria-nota-arte" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-foguete"/></svg>
+            <h3>Pensado para os pequenos</h3>
+            <ul class="detalhes">
+              <li><svg aria-hidden="true"><use href="#i-brilho"/></svg>Cantinho kids com desenhos para colorir</li>
+              <li><svg aria-hidden="true"><use href="#i-brilho"/></svg>TV no teto, em cima da cadeira</li>
+              <li><svg aria-hidden="true"><use href="#i-brilho"/></svg>Decoração com tema de espaço</li>
+              <li><svg aria-hidden="true"><use href="#i-brilho"/></svg>Diploma de coragem para as crianças</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 7. O QUE OS PAIS DIZEM ===== -->
+    <div id="depoimentos">
+
+      <!-- ===== DEPOIMENTOS: INÍCIO =====
+           Bloco fácil de remover.
+           PARA TIRAR: troque data-depoimentos="sim" por data-depoimentos="nao" na tag <html>
+           (lá no topo deste arquivo). O carrossel some e entra o bloco "Nota 4,9 no Google".
+           Depois disso, este trecho inteiro, de INÍCIO até FIM, pode ser apagado.
+           Para ver como fica sem mexer no código: abra o site com ?depoimentos=nao no endereço. -->
+      <section class="secao so-depoimentos" aria-labelledby="t-depoimentos">
+        <div class="container">
+          <div class="cabecalho centro revelar">
+            <p class="olho"><svg aria-hidden="true"><use href="#i-brilho"/></svg>O que os pais dizem</p>
+            <h2 id="t-depoimentos">Nota 4,9 no Google, com 61 avaliações</h2>
+          </div>
+
+          <div class="carrossel revelar" data-carrossel role="region" aria-roledescription="carrossel" aria-label="Depoimentos de pais">
+            <ul class="carrossel-trilho" tabindex="0">
+              <li class="depo">
+                <figure>
+                  <svg class="depo-aspas" aria-hidden="true"><use href="#i-aspas"/></svg>
+                  <blockquote><p>Hoje foi a primeira consulta com a Dra. Paloma, foi um momento de muito acolhimento e gentileza. Super indico! O consultório é bem organizado, limpo e com um espaço para receber os pequenos.</p></blockquote>
+                  <figcaption>
+                    <span class="estrelas" role="img" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
+                    Avaliação no Google
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="depo">
+                <figure>
+                  <svg class="depo-aspas" aria-hidden="true"><use href="#i-aspas"/></svg>
+                  <blockquote><p>Muito atenciosa, explica cada procedimento, tira todas as dúvidas com clareza. Recepção também é muito boa: agendamento, comunicação, enfim, tudo.</p></blockquote>
+                  <figcaption>
+                    <span class="estrelas" role="img" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
+                    Avaliação no Google
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="depo">
+                <figure>
+                  <svg class="depo-aspas" aria-hidden="true"><use href="#i-aspas"/></svg>
+                  <blockquote><p>A experiência com a Dra. Paloma se destacou de forma evidente. Desde o primeiro contato, demonstrou domínio técnico, clareza nas explicações e transparência total.</p></blockquote>
+                  <figcaption>
+                    <span class="estrelas" role="img" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
+                    Avaliação no Google
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="depo">
+                <figure>
+                  <svg class="depo-aspas" aria-hidden="true"><use href="#i-aspas"/></svg>
+                  <blockquote><p>Cuidou do tratamento do Theo com muita paciência, carinho e atenção em cada detalhe. O atendimento pelo WhatsApp é excelente, e a Vanessa sempre muito prestativa.</p></blockquote>
+                  <figcaption>
+                    <span class="estrelas" role="img" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
+                    Avaliação no Google
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="depo">
+                <figure>
+                  <svg class="depo-aspas" aria-hidden="true"><use href="#i-aspas"/></svg>
+                  <blockquote><p>Atendimento e educação nota mil, ambiente muito aconchegante para os pequenos.</p></blockquote>
+                  <figcaption>
+                    <span class="estrelas" role="img" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
+                    Avaliação no Google
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="depo">
+                <figure>
+                  <svg class="depo-aspas" aria-hidden="true"><use href="#i-aspas"/></svg>
+                  <blockquote><p>Dra. Paloma é atenciosa e carinhosa com as crianças, uma excelente profissional!</p></blockquote>
+                  <figcaption>
+                    <span class="estrelas" role="img" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
+                    Avaliação no Google
+                  </figcaption>
+                </figure>
+              </li>
+            </ul>
+            <div class="carrossel-controles">
+              <button type="button" class="carrossel-seta" data-anterior aria-label="Depoimento anterior"><svg aria-hidden="true"><use href="#i-chevron-e"/></svg></button>
+              <div class="carrossel-pontos"></div>
+              <button type="button" class="carrossel-seta" data-proximo aria-label="Próximo depoimento"><svg aria-hidden="true"><use href="#i-chevron-d"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== DEPOIMENTOS: FIM ===== -->
+
+      <!-- Bloco alternativo, sem depoimentos (aparece quando data-depoimentos="nao") -->
+      <section class="secao so-nota" aria-labelledby="t-nota">
+        <div class="container">
+          <div class="nota-google revelar">
+            <span class="estrelas" role="img" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
+            <h2 id="t-nota">Nota 4,9 no Google</h2>
+            <p>Com base em 61 avaliações.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== 8. COMO FUNCIONA A PRIMEIRA CONSULTA ===== -->
+    <section class="secao secao-azul" id="primeira-consulta" aria-labelledby="t-passos">
+      <div class="container">
+        <div class="cabecalho centro revelar">
+          <p class="olho"><svg aria-hidden="true"><use href="#i-brilho"/></svg>Passo a passo</p>
+          <h2 id="t-passos">Como funciona a primeira consulta</h2>
+        </div>
+
+        <ol class="passos">
+          <li class="passo revelar" style="--i:0">
+            <span class="passo-num" aria-hidden="true">1</span>
+            <div>
+              <h3>Chame no WhatsApp</h3>
+              <p>Conte a idade da criança e o que você precisa. A recepção responde e tira as suas dúvidas.</p>
+            </div>
+          </li>
+          <li class="passo revelar" style="--i:1">
+            <span class="passo-num" aria-hidden="true">2</span>
+            <div>
+              <h3>Agende o horário</h3>
+              <p>Combinamos um dia que funcione para a família, de segunda a sexta, das 9h30 às 18h.</p>
+            </div>
+          </li>
+          <li class="passo revelar" style="--i:2">
+            <span class="passo-num" aria-hidden="true">3</span>
+            <div>
+              <h3>Conheça o consultório com calma</h3>
+              <p>No dia, a criança conhece o espaço e a Dra. Paloma sem pressa, e os pais recebem todas as explicações.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="centro-acao revelar">
+          <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20a%20primeira%20consulta%20do%20meu%20filho." target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Agendar a primeira consulta
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9. HORÁRIO E ENDEREÇO ===== -->
+    <section class="secao" id="contato" aria-labelledby="t-contato">
+      <div class="container">
+        <div class="cabecalho centro revelar">
+          <p class="olho"><svg aria-hidden="true"><use href="#i-brilho"/></svg>Horário e endereço</p>
+          <h2 id="t-contato">Estamos no Centro de Caieiras</h2>
+        </div>
+
+        <div class="contato-grade">
+          <div class="contato-cartao revelar">
+            <div class="contato-item">
+              <span class="contato-ico tom-coral" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>
+              <div>
+                <h3>Endereço</h3>
+                <address>
+                  Av. Prof. Carvalho Pinto, 220<br>
+                  <strong>1º andar</strong> · Centro<br>
+                  Caieiras/SP · CEP 07700-210
+                </address>
+              </div>
+            </div>
+            <div class="contato-item">
+              <span class="contato-ico tom-azul" aria-hidden="true"><svg><use href="#i-relogio"/></svg></span>
+              <div>
+                <h3>Horário de atendimento</h3>
+                <ul class="horarios">
+                  <li data-dias="1 2 3 4 5"><span>Segunda a sexta</span><span>9h30 às 18h</span></li>
+                  <li data-dias="6 0"><span>Sábado e domingo</span><span>Fechado</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="contato-item">
+              <span class="contato-ico tom-verde" aria-hidden="true"><svg><use href="#i-whatsapp"/></svg></span>
+              <div>
+                <h3>WhatsApp</h3>
+                <p><a class="link-fone" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">(11) 94369-0214</a></p>
+              </div>
+            </div>
+            <div class="contato-acoes">
+              <a class="btn btn-azul" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Prof.%20Carvalho%20Pinto%2C%20220%20-%20Centro%2C%20Caieiras%20-%20SP%2C%2007700-210" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-rota"/></svg>
+                Como chegar
+              </a>
+              <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                Agendar pelo WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="mapa revelar" style="--i:1">
+            <iframe title="Mapa: Odontoplanet, Av. Prof. Carvalho Pinto, 220, 1º andar, Centro, Caieiras/SP" src="https://www.google.com/maps?q=Av.%20Prof.%20Carvalho%20Pinto%2C%20220%20-%20Centro%2C%20Caieiras%20-%20SP%2C%2007700-210&amp;z=17&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CHAMADA FINAL ===== -->
+    <section class="final" aria-labelledby="t-final">
+      <div class="container">
+        <div class="final-cartao revelar">
+          <svg class="final-estrela fe1" aria-hidden="true"><use href="#i-brilho"/></svg>
+          <svg class="final-estrela fe2" aria-hidden="true"><use href="#i-brilho"/></svg>
+          <svg class="final-estrela fe3" aria-hidden="true"><use href="#i-brilho"/></svg>
+          <svg class="final-foguete" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-foguete"/></svg>
+          <h2 id="t-final">Vamos agendar a primeira consulta?</h2>
+          <p>Chame a recepção no WhatsApp. A gente explica tudo com calma.</p>
+          <a class="btn btn-claro" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Agendar pelo WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div class="rodape-marca">
+        <a class="marca marca-clara" href="#inicio" aria-label="Odontoplanet Odontopediatria: voltar ao início">
+          <svg class="marca-simbolo" viewBox="0 0 72 72" aria-hidden="true"><use href="#logo-simbolo"/></svg>
+          <span class="marca-texto">
+            <span class="marca-nome"><span>Odonto</span><span>planet</span></span>
+            <span class="marca-sub">Odontopediatria</span>
+          </span>
+        </a>
+        <p>Um consultório feito para os pequenos, no Centro de Caieiras.</p>
+      </div>
+
+      <div>
+        <h2 class="rodape-titulo">Contato</h2>
+        <address>
+          Av. Prof. Carvalho Pinto, 220 · 1º andar<br>
+          Centro · Caieiras/SP · CEP 07700-210
+        </address>
+        <p>Segunda a sexta, das 9h30 às 18h</p>
+        <p><a href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp: (11) 94369-0214</a></p>
+      </div>
+
+      <div>
+        <h2 class="rodape-titulo">Instagram</h2>
+        <ul class="rodape-redes">
+          <li><a href="https://www.instagram.com/dra.palomavillio/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>@dra.palomavillio</a></li>
+          <li><a href="https://www.instagram.com/odontoplanet.oficial/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>@odontoplanet.oficial</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container rodape-legal">
+      <p><strong>Responsável técnica:</strong> Dra. Paloma de Villio · Odontopediatra · CRO/SP 148198</p>
+      <p>Odontoplanet Odontopediatria · EPAO CRO/SP 029557</p>
+    </div>
+
+    <div class="container rodape-fim">
+      <p>© <span data-ano>2026</span> Odontoplanet. Todos os direitos reservados.</p>
+      <p>Site desenvolvido por Lyle</p>
+    </div>
+  </footer>
+
+  <!-- ===== BOTÃO FLUTUANTE DE WHATSAPP ===== -->
+  <a class="whats-flutuante" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Conversar com o Odontoplanet pelo WhatsApp">
+    <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+  </a>
+
+  <!-- ===== SELETOR "PRÉVIA" DAS VERSÕES DE ÉPOCA ===== -->
+  <div class="previa" data-previa>
+    <div class="previa-opcoes" id="previa-opcoes" role="group" aria-label="Prévia das versões de época" hidden>
+      <button type="button" data-tema-opcao="natal" aria-pressed="false">Natal</button>
+      <button type="button" data-tema-opcao="ano-novo" aria-pressed="false">Ano Novo</button>
+      <button type="button" data-tema-opcao="normal" aria-pressed="false">Normal</button>
+    </div>
+    <button type="button" class="previa-botao" aria-expanded="false" aria-controls="previa-opcoes">Prévia</button>
+  </div>
+
+  <!-- ===== FOTO AMPLIADA (galeria) ===== -->
+  <dialog class="ampliada" id="ampliada" aria-label="Foto ampliada">
+    <form method="dialog"><button class="ampliada-fechar" aria-label="Fechar foto"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button></form>
+    <figure>
+      <picture><source type="image/webp"><img alt=""></picture>
+      <figcaption></figcaption>
+    </figure>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
