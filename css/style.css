@@ -472,7 +472,7 @@ h1 { font-size: clamp(2.62rem, 11.9vw, 5.5rem); line-height: .98; letter-spacing
 [data-tema="ano-novo"] .h1-orbita path { stroke: #D9A93A; }
 [data-tema="ano-novo"] .ceu-estrela { fill: #D9A93A; }
 .fogo { position: absolute; width: 84px; height: 84px; color: #C9972F; animation: estouro 3.6s ease-out infinite; }
-.fogo.f1 { left: -3%; top: 50%; }
+.fogo.f1 { left: -4%; top: 56%; }
 .fogo.f2 { right: 4%; top: 1.2%; width: 54px; height: 54px; color: var(--coral); animation-delay: -1.3s; }
 .fogo.f3 { right: 2%; top: 46%; width: 46px; height: 46px; animation-delay: -2.5s; }
 @keyframes estouro { 0% { transform: scale(.15); opacity: 0; } 14% { opacity: 1; } 58% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.14); opacity: 0; } }
