@@ -472,9 +472,9 @@ h1 { font-size: clamp(2.62rem, 11.9vw, 5.5rem); line-height: .98; letter-spacing
 [data-tema="ano-novo"] .h1-orbita path { stroke: #D9A93A; }
 [data-tema="ano-novo"] .ceu-estrela { fill: #D9A93A; }
 .fogo { position: absolute; width: 84px; height: 84px; color: #C9972F; animation: estouro 3.6s ease-out infinite; }
-.fogo.f1 { left: -4%; top: 56%; }
+.fogo.f1 { left: -4%; bottom: 214px; }
 .fogo.f2 { right: 4%; top: 1.2%; width: 54px; height: 54px; color: var(--coral); animation-delay: -1.3s; }
-.fogo.f3 { right: 2%; top: 46%; width: 46px; height: 46px; animation-delay: -2.5s; }
+.fogo.f3 { right: 2%; bottom: 304px; width: 46px; height: 46px; animation-delay: -2.5s; }
 @keyframes estouro { 0% { transform: scale(.15); opacity: 0; } 14% { opacity: 1; } 58% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.14); opacity: 0; } }
 .confete { position: absolute; inset: 0; overflow: hidden; }
 .confete i { position: absolute; top: -16px; left: 10%; width: 6px; height: 12px; border-radius: 2px; background: #D9A93A; animation: confete 12s linear infinite; }
@@ -559,9 +559,9 @@ h1 { font-size: clamp(2.62rem, 11.9vw, 5.5rem); line-height: .98; letter-spacing
   .hero-arte { margin: 0 -52px 0 0; }
   .hero-sub { font-size: 1.24rem; margin-bottom: 32px; }
   [data-tema="natal"] .hero { padding-top: 150px; }
-  .fogo.f1 { left: 43%; top: 5%; width: 96px; height: 96px; }
+  .fogo.f1 { left: 43%; top: 5%; bottom: auto; width: 96px; height: 96px; }
   .fogo.f2 { right: 3%; top: 7%; width: 70px; height: 70px; }
-  .fogo.f3 { right: 46%; top: 70%; }
+  .fogo.f3 { right: 46%; top: 70%; bottom: auto; }
   .epoca-natal .epoca-arte { width: 250px; margin: 0; }
   .epoca-natal h2 { clear: none; }
 
