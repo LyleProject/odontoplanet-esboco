@@ -227,22 +227,19 @@
   })();
 
   /* ------------------------------------------------------------------
-     7. Natal: guirlanda de pinheiro com pisca-pisca
-     Desenhada aqui para acompanhar a largura da tela. As lâmpadas acendem
-     em sequência (como um pisca-pisca de 4 canais) e o modo muda sozinho.
+     7. Natal: festão com pisca-pisca, nas cores do logo
+     (rosa, magenta e dourado claro). Desenhado aqui para acompanhar a largura
+     da tela. As lâmpadas acendem em sequência (como um pisca-pisca de 4 canais)
+     e o modo muda sozinho.
      ------------------------------------------------------------------ */
   (function guirlanda() {
     var caixa = doc.querySelector('[data-guirlanda]');
     if (!caixa || !doc.createElementNS) return;
 
     var NS = 'http://www.w3.org/2000/svg';
-    var LAMPADAS = [
-      { apagada: '#9E3044', acesa: '#FF5C77', miolo: '#FFD9DF' },
-      { apagada: '#B0841F', acesa: '#FFCB3D', miolo: '#FFF6CF' },
-      { apagada: '#2C5FA3', acesa: '#4D9FFF', miolo: '#D6EAFF' },
-      { apagada: '#21754C', acesa: '#35CC85', miolo: '#D2F8E4' }
-    ];
-    var VERDES = [['#0E4B38', 2.1], ['#1C7550', 1.7], ['#58AA7B', 1.25]];
+    var AMARELO = '#F7DB78', ROSA = '#FC7A8C', ROXO = '#CB077C', ESCURO = '#3D1A4F';
+    var LAMPADAS = [AMARELO, ROSA, AMARELO, ROXO];
+    var FIOS = [[ROXO, 2.1], [ROSA, 1.7], [AMARELO, 1.25]];
     var MODOS = ['modo-seq', 'modo-respira', 'modo-seq', 'modo-cintila'];
     var VIDRO = 'M-4,5.5 C-7.2,9.5 -6.8,15.5 0,21.8 C6.8,15.5 7.2,9.5 4,5.5 Z';
     var DENTE = 'M7.6 2.5C5 2.5 3.4 4.6 3.4 7.3c0 2 .7 3.3 1.2 5.3.5 2 .6 4.2 1.2 6.3.3 1.2.9 2.6 1.9 2.6 1.3 0 1.5-1.9 1.8-3.6.3-1.6.8-3 2.5-3s2.2 1.4 2.5 3c.3 1.7.5 3.6 1.8 3.6 1 0 1.6-1.4 1.9-2.6.6-2.1.7-4.3 1.2-6.3.5-2 1.2-3.3 1.2-5.3 0-2.7-1.6-4.8-4.2-4.8-1.9 0-2.8 1-4.4 1s-2.5-1-4.4-1z';
@@ -288,14 +285,14 @@
       var svg = no('svg', { viewBox: '0 0 ' + L + ' ' + alto, width: L, height: alto, focusable: 'false', 'class': menosMovimento ? 'modo-fixo' : MODOS[modo] }, caixa);
       svgAtual = svg;
       var defs = no('defs', {}, svg);
-      LAMPADAS.forEach(function (c, i) {
+      LAMPADAS.forEach(function (cor, i) {
         var g = no('radialGradient', { id: 'halo-' + i }, defs);
-        no('stop', { offset: '0', 'stop-color': c.acesa, 'stop-opacity': '.62' }, g);
-        no('stop', { offset: '.45', 'stop-color': c.acesa, 'stop-opacity': '.2' }, g);
-        no('stop', { offset: '1', 'stop-color': c.acesa, 'stop-opacity': '0' }, g);
+        no('stop', { offset: '0', 'stop-color': cor, 'stop-opacity': '.75' }, g);
+        no('stop', { offset: '.45', 'stop-color': cor, 'stop-opacity': '.28' }, g);
+        no('stop', { offset: '1', 'stop-color': cor, 'stop-opacity': '0' }, g);
       });
 
-      // ramos: agulhas de pinheiro ao longo de cada vão
+      // festão: fios ao longo de cada vão
       var agulhas = ['', '', ''];
       var cordao = 'M0,' + topo;
       for (var i = 0; i < vaos; i++) {
@@ -313,10 +310,10 @@
           }
         }
       }
-      no('path', { d: agulhas[0], fill: 'none', stroke: VERDES[0][0], 'stroke-width': VERDES[0][1], 'stroke-linecap': 'round' }, svg);
-      no('path', { d: cordao, fill: 'none', stroke: '#0A382B', 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
-      no('path', { d: agulhas[1], fill: 'none', stroke: VERDES[1][0], 'stroke-width': VERDES[1][1], 'stroke-linecap': 'round' }, svg);
-      no('path', { d: agulhas[2], fill: 'none', stroke: VERDES[2][0], 'stroke-width': VERDES[2][1], 'stroke-linecap': 'round' }, svg);
+      no('path', { d: agulhas[0], fill: 'none', stroke: FIOS[0][0], 'stroke-width': FIOS[0][1], 'stroke-linecap': 'round' }, svg);
+      no('path', { d: cordao, fill: 'none', stroke: ESCURO, 'stroke-width': 2.6, 'stroke-linecap': 'round' }, svg);
+      no('path', { d: agulhas[1], fill: 'none', stroke: FIOS[1][0], 'stroke-width': FIOS[1][1], 'stroke-linecap': 'round' }, svg);
+      no('path', { d: agulhas[2], fill: 'none', stroke: FIOS[2][0], 'stroke-width': FIOS[2][1], 'stroke-linecap': 'round' }, svg);
 
       // microluzes quentes espalhadas pelos ramos (cintilam por conta própria)
       for (var m = 0; m < vaos; m++) {
@@ -324,8 +321,8 @@
           var mp = ponto(m, w);
           var mx = f(mp.x + (rnd() - 0.5) * 6), my = f(mp.y + (rnd() - 0.5) * 12);
           var micro = no('g', { 'class': 'micro', style: '--r:' + f(rnd()) + ';--d:' + f(2.2 + rnd() * 2.4) + 's' }, svg);
-          no('circle', { cx: mx, cy: my, r: 4.6, fill: '#FFE9A6', opacity: '.3' }, micro);
-          no('circle', { cx: mx, cy: my, r: 1.5, fill: '#FFF8DC' }, micro);
+          no('circle', { cx: mx, cy: my, r: 4.6, fill: AMARELO, opacity: '.55' }, micro);
+          no('circle', { cx: mx, cy: my, r: 1.6, fill: '#fff' }, micro);
         }
       }
 
@@ -335,20 +332,20 @@
         var fio = 15 + (v % 3) * 5;
         var fora = no('g', { transform: 'translate(' + f(meio.x) + ' ' + f(meio.y + 2) + ')' }, svg);
         var g = no('g', { 'class': 'enfeite b' + (v % 3 + 1) }, fora);
-        no('path', { d: 'M0,0V' + fio, stroke: '#C9A23A', 'stroke-width': 1, fill: 'none' }, g);
-        no('rect', { x: -2.2, y: fio - 1, width: 4.4, height: 3.4, rx: 1, fill: '#C9A23A' }, g);
+        no('path', { d: 'M0,0V' + fio, stroke: ROXO, 'stroke-width': 1, fill: 'none' }, g);
+        no('rect', { x: -2.2, y: fio - 1, width: 4.4, height: 3.4, rx: 1, fill: ROXO }, g);
         var tipo = v % 3;
         if (tipo === 0) {
-          no('path', { d: estrela(10), transform: 'translate(0 ' + (fio + 11) + ')', fill: '#F3C54D', stroke: '#F3C54D', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, g);
-          no('path', { d: estrela(4.2), transform: 'translate(0 ' + (fio + 11) + ')', fill: '#FFE9A6' }, g);
+          no('path', { d: estrela(10.5), transform: 'translate(0 ' + (fio + 11.5) + ')', fill: AMARELO, stroke: ROXO, 'stroke-width': 1.3, 'stroke-linejoin': 'round' }, g);
+          no('path', { d: estrela(4), transform: 'translate(0 ' + (fio + 11.5) + ')', fill: '#fff' }, g);
         } else if (tipo === 1) {
           var py = fio + 10.5;
-          no('ellipse', { cx: 0, cy: py, rx: 14, ry: 3.6, fill: 'none', stroke: '#F3C54D', 'stroke-width': 2, transform: 'rotate(-18 0 ' + py + ')' }, g);
-          no('circle', { cx: 0, cy: py, r: 8.4, fill: '#E9566F' }, g);
-          no('path', { d: 'M-7.6,' + (py - 2.6) + 'q2.5,-2.2 5,0t5,0t5,0v3q-2.5,2.2 -5,0t-5,0t-5,0z', fill: '#FFC2CE' }, g);
-          no('path', { d: 'M-13.3,' + (py + 1.1) + 'A14,3.6 0 0 0 13.3,' + (py + 1.1), fill: 'none', stroke: '#F3C54D', 'stroke-width': 2, 'stroke-linecap': 'round', transform: 'rotate(-18 0 ' + py + ')' }, g);
+          no('ellipse', { cx: 0, cy: py, rx: 14, ry: 3.6, fill: 'none', stroke: ROXO, 'stroke-width': 2, transform: 'rotate(-18 0 ' + py + ')' }, g);
+          no('circle', { cx: 0, cy: py, r: 8.4, fill: ROSA, stroke: ROXO, 'stroke-width': 1 }, g);
+          no('path', { d: 'M-7.6,' + (py - 2.6) + 'q2.5,-2.2 5,0t5,0t5,0v3q-2.5,2.2 -5,0t-5,0t-5,0z', fill: AMARELO }, g);
+          no('path', { d: 'M-13.3,' + (py + 1.1) + 'A14,3.6 0 0 0 13.3,' + (py + 1.1), fill: 'none', stroke: ROXO, 'stroke-width': 2, 'stroke-linecap': 'round', transform: 'rotate(-18 0 ' + py + ')' }, g);
         } else {
-          no('path', { d: DENTE, transform: 'translate(-9.6 ' + (fio + 1) + ') scale(.8)', fill: '#fff', stroke: '#C9A23A', 'stroke-width': 1.3, 'stroke-linejoin': 'round' }, g);
+          no('path', { d: DENTE, transform: 'translate(-9.6 ' + (fio + 1) + ') scale(.8)', fill: '#fff', stroke: ROXO, 'stroke-width': 1.3, 'stroke-linejoin': 'round' }, g);
         }
       }
 
@@ -361,14 +358,15 @@
           var cor = LAMPADAS[numero % 4];
           var giro = Math.round((rnd() - 0.5) * 26 + inclinacao(posicoes[q]) * 20);
           var lamp = no('g', { 'class': 'lampada', transform: 'translate(' + f(lp.x) + ' ' + f(lp.y + 3) + ') rotate(' + giro + ')' }, svg);
-          no('path', { d: VIDRO, fill: cor.apagada }, lamp);
+          no('path', { d: VIDRO, fill: '#fff' }, lamp);
+          no('path', { d: VIDRO, fill: cor, 'fill-opacity': '.38', stroke: ROXO, 'stroke-width': 0.8, 'stroke-opacity': '.55' }, lamp);
           var luz = no('g', { 'class': 'luz', style: '--f:' + (numero % 4) + ';--r:' + f(rnd()) }, lamp);
           no('circle', { cx: 0, cy: 13, r: 19, fill: 'url(#halo-' + (numero % 4) + ')' }, luz);
-          no('path', { d: VIDRO, fill: cor.acesa }, luz);
-          no('ellipse', { cx: 0, cy: 13.5, rx: 2.7, ry: 4.8, fill: cor.miolo, opacity: '.9' }, luz);
+          no('path', { d: VIDRO, fill: cor, stroke: ROXO, 'stroke-width': 0.8 }, luz);
+          no('ellipse', { cx: 0, cy: 13.5, rx: 2.7, ry: 4.8, fill: '#fff', opacity: '.75' }, luz);
           no('ellipse', { cx: -2.4, cy: 10.5, rx: 1, ry: 2.3, fill: '#fff', opacity: '.55', transform: 'rotate(18 -2.4 10.5)' }, lamp);
-          no('rect', { x: -3.5, y: 0, width: 7, height: 6.4, rx: 1.4, fill: '#B8892B' }, lamp);
-          no('path', { d: 'M-3.5,2.4H3.5M-3.5,4.4H3.5', stroke: '#8A6519', 'stroke-width': 0.7, fill: 'none' }, lamp);
+          no('rect', { x: -3.5, y: 0, width: 7, height: 6.4, rx: 1.4, fill: ESCURO }, lamp);
+          no('path', { d: 'M-3.5,2.4H3.5M-3.5,4.4H3.5', stroke: '#fff', 'stroke-opacity': '.45', 'stroke-width': 0.7, fill: 'none' }, lamp);
           numero++;
         }
       }
@@ -376,9 +374,9 @@
       // laços nas pontas de cada vão
       for (var j = 1; j < vaos; j++) {
         var laco = no('g', { transform: 'translate(' + f(j * vao) + ' ' + (topo + 1) + ')' }, svg);
-        no('path', { d: 'M-1,1 L-9,17 L-3.5,13.5 L0,5 Z M1,1 L9,17 L3.5,13.5 L0,5 Z', fill: '#B92B40' }, laco);
-        no('path', { d: 'M0,0 C-5,-10 -18,-10 -16,0 C-18,9 -5,8 0,0 Z M0,0 C5,-10 18,-10 16,0 C18,9 5,8 0,0 Z', fill: '#DC4259' }, laco);
-        no('circle', { cx: 0, cy: 0, r: 3.6, fill: '#B92B40' }, laco);
+        no('path', { d: 'M-1,1 L-9,17 L-3.5,13.5 L0,5 Z M1,1 L9,17 L3.5,13.5 L0,5 Z', fill: ROXO }, laco);
+        no('path', { d: 'M0,0 C-5,-10 -18,-10 -16,0 C-18,9 -5,8 0,0 Z M0,0 C5,-10 18,-10 16,0 C18,9 5,8 0,0 Z', fill: AMARELO, stroke: ROXO, 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, laco);
+        no('circle', { cx: 0, cy: 0, r: 3.6, fill: ROXO }, laco);
       }
     }
 

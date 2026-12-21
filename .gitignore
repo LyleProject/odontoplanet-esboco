@@ -1,0 +1,7 @@
+# Material de trabalho: nunca publicar (tem o arquivo original da fonte)
+Kit_Odontoplanet_v2/
+Kit_Odontoplanet/
+*.otf
+*.ttf
+*.zip
+node_modules/
