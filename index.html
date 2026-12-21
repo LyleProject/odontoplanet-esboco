@@ -42,14 +42,16 @@
   <link rel="preload" href="fonts/adventure.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap"></noscript>
 
   <!-- Versão de época: definida antes de desenhar a página, para não piscar -->
   <script>
     (function () {
       var raiz = document.documentElement;
       var nomes = { 'natal': 'natal', 'ano-novo': 'ano-novo', 'anonovo': 'ano-novo', 'normal': 'normal' };
-      var cores = { 'natal': '#CB077C', 'ano-novo': '#3D1A4F', 'normal': '#FFFFFF' };
+      var cores = { 'natal': '#3D1A4F', 'ano-novo': '#3D1A4F', 'normal': '#FFFFFF' };
 
       // Natal: 20/11 a 25/12 | Ano Novo: 26/12 a 31/12 | Normal: o resto do ano
       function temaPorData(mes, dia) {
@@ -91,7 +93,8 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="css/style.css">
+  <!-- css/style.min.css é o css/style.css compactado; js/main.min.js é o js/main.js compactado (veja o README) -->
+  <link rel="stylesheet" href="css/style.min.css">
 
   <script type="application/ld+json">
   {
@@ -150,7 +153,7 @@
 
     <!-- Ícones de interface -->
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
-    <symbol id="i-estrela" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12,3L14.7,8.9L21.1,9.6L16.3,14L17.6,20.4L12,17.1L6.4,20.4L7.7,14L2.9,9.6L9.3,8.9Z"/></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path fill="currentColor" style="stroke:var(--estrela-traco, currentColor)" stroke-width="1.4" stroke-linejoin="round" d="M12,3L14.7,8.9L21.1,9.6L16.3,14L17.6,20.4L12,17.1L6.4,20.4L7.7,14L2.9,9.6L9.3,8.9Z"/></symbol>
     <symbol id="i-orbita" viewBox="0 0 30 16"><ellipse cx="15" cy="8" rx="13" ry="4.6" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-12 15 8)"/><circle cx="15" cy="8" r="3.6" fill="currentColor"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7-6.3-7-11.7a7 7 0 0 1 14 0c0 5.4-7 11.7-7 11.7z"/><circle cx="12" cy="9.7" r="2.6"/></g></symbol>
     <symbol id="i-relogio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></g></symbol>
@@ -181,16 +184,44 @@
   </svg>
 
   <!-- ===== FAIXA DE ÉPOCA (só aparece no Natal e no Ano Novo) ===== -->
-  <p class="faixa-epoca faixa-natal so-natal">
-    <svg aria-hidden="true"><use href="#i-estrela"/></svg>
-    <span>Feliz Natal do Odontoplanet</span>
-    <svg aria-hidden="true"><use href="#i-estrela"/></svg>
-  </p>
-  <p class="faixa-epoca faixa-ano-novo so-ano-novo">
-    <svg aria-hidden="true"><use href="#i-estrela"/></svg>
-    <span>Feliz Ano Novo</span>
-    <svg aria-hidden="true"><use href="#i-estrela"/></svg>
-  </p>
+  <div class="faixa-epoca faixa-natal so-natal" data-vivo>
+    <span class="faixa-brilhos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <svg class="faixa-enfeites fe-esq" viewBox="0 0 110 64" aria-hidden="true">
+      <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.1"><path d="M18,0V22"/><path d="M54,0V34"/><path d="M90,0V16"/></g>
+      <path d="M16.7,21.6L20.1,27.1L26.5,26.8L22.4,31.8L24.6,37.8L18.6,35.4L13.5,39.4L14,33L8.6,29.4L14.9,27.8Z" fill="#F7DB78"/>
+      <circle cx="54" cy="45" r="11" fill="#FC7A8C"/><path d="M43.6,42q5.2,-3.6 10.4,0t10.4,0v5q-5.2,3.6 -10.4,0t-10.4,0z" fill="#F7DB78"/><rect x="51" y="32" width="6" height="4" rx="1.2" fill="#fff"/>
+      <circle cx="90" cy="24" r="7.5" fill="#7DCEFC"/><rect x="87.5" y="14.5" width="5" height="3.4" rx="1" fill="#fff"/>
+    </svg>
+    <svg class="faixa-enfeites fe-dir" viewBox="0 0 110 64" aria-hidden="true">
+      <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.1"><path d="M18,0V22"/><path d="M54,0V34"/><path d="M90,0V16"/></g>
+      <path d="M16.7,21.6L20.1,27.1L26.5,26.8L22.4,31.8L24.6,37.8L18.6,35.4L13.5,39.4L14,33L8.6,29.4L14.9,27.8Z" fill="#F7DB78"/>
+      <circle cx="54" cy="45" r="11" fill="#FC7A8C"/><path d="M43.6,42q5.2,-3.6 10.4,0t10.4,0v5q-5.2,3.6 -10.4,0t-10.4,0z" fill="#F7DB78"/><rect x="51" y="32" width="6" height="4" rx="1.2" fill="#fff"/>
+      <circle cx="90" cy="24" r="7.5" fill="#7DCEFC"/><rect x="87.5" y="14.5" width="5" height="3.4" rx="1" fill="#fff"/>
+    </svg>
+    <p class="faixa-miolo">
+      <span class="faixa-selo" aria-hidden="true"><picture><source type="image/webp" srcset="img/simbolo-odontoplanet-144.webp"><img src="img/simbolo-odontoplanet-144.png" width="144" height="144" alt="" decoding="async"></picture></span>
+      <span class="faixa-texto">
+        <span class="sr">Feliz Natal do Odontoplanet</span>
+        <span class="letreiro" aria-hidden="true"><span class="pal"><span class="l am" style="--n:0">F</span><span class="l az" style="--n:1">e</span><span class="l ro" style="--n:2">l</span><span class="l br" style="--n:3">i</span><span class="l am" style="--n:4">z</span></span> <span class="pal"><span class="l az" style="--n:5">N</span><span class="l ro" style="--n:6">a</span><span class="l br" style="--n:7">t</span><span class="l am" style="--n:8">a</span><span class="l az" style="--n:9">l</span></span></span>
+        <span class="faixa-sub" aria-hidden="true">do Odontoplanet</span>
+      </span>
+    </p>
+  </div>
+  <div class="faixa-epoca faixa-ano-novo so-ano-novo" data-vivo>
+    <span class="faixa-brilhos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <svg class="faixa-fogo ff1" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#i-fogo"/></svg>
+    <svg class="faixa-fogo ff2" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#i-fogo"/></svg>
+    <svg class="faixa-fogo ff3" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#i-fogo"/></svg>
+    <svg class="faixa-fogo ff4" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#i-fogo"/></svg>
+    <p class="faixa-miolo">
+      <span class="faixa-selo" aria-hidden="true"><picture><source type="image/webp" srcset="img/simbolo-odontoplanet-144.webp"><img src="img/simbolo-odontoplanet-144.png" width="144" height="144" alt="" decoding="async"></picture></span>
+      <span class="faixa-texto">
+        <span class="sr">Feliz Ano Novo</span>
+        <span class="letreiro" aria-hidden="true"><span class="pal"><span class="l am" style="--n:0">F</span><span class="l az" style="--n:1">e</span><span class="l ro" style="--n:2">l</span><span class="l br" style="--n:3">i</span><span class="l am" style="--n:4">z</span></span> <span class="pal"><span class="l az" style="--n:5">A</span><span class="l ro" style="--n:6">n</span><span class="l br" style="--n:7">o</span></span> <span class="pal"><span class="l am" style="--n:8">N</span><span class="l az" style="--n:9">o</span><span class="l ro" style="--n:10">v</span><span class="l br" style="--n:11">o</span></span></span>
+        <span class="faixa-sub" aria-hidden="true">Que venha <span data-ano-que-vem></span></span>
+      </span>
+    </p>
+  </div>
 
   <!-- ===== CABEÇALHO (logo original, sempre sobre fundo branco) ===== -->
   <header class="topo" id="topo">
@@ -214,12 +245,21 @@
         <span>Agendar</span>
       </a>
     </div>
+    <span class="progresso" aria-hidden="true" data-progresso>
+      <span class="progresso-janela"><span class="progresso-fita"></span></span>
+      <span class="progresso-carro"><svg class="progresso-foguete" viewBox="-86 -52 158 104"><g transform="rotate(90)" stroke="#3D1A4F" stroke-width="6" stroke-linejoin="round">
+        <path d="M-11,46 Q0,84 11,46 Z" fill="#F7DB78"/>
+        <path d="M-22,12 L-45,54 L-22,43 Z" fill="#FC7A8C"/><path d="M22,12 L45,54 L22,43 Z" fill="#FC7A8C"/>
+        <path d="M0,-66 C25,-43 30,-5 23,46 L-23,46 C-30,-5 -25,-43 0,-66 Z" fill="#7DCEFC"/>
+        <circle cx="0" cy="-8" r="11" fill="#fff"/>
+      </g></svg></span>
+    </span>
   </header>
 
   <main id="conteudo">
 
     <!-- ===== 1. TOPO ===== -->
-    <section class="hero" id="inicio" aria-labelledby="t-hero">
+    <section class="hero" id="inicio" aria-labelledby="t-hero" data-vivo>
       <div class="hero-ceu" aria-hidden="true">
         <svg class="ceu-estrela e1" viewBox="-10 -10 20 20"><path d="M2,-8.8L3.2,-2.8L9,-0.8L3.6,2.2L3.5,8.3L-1,4.1L-6.8,5.9L-4.2,0.4L-7.7,-4.6L-1.7,-3.9Z"/></svg>
         <svg class="ceu-estrela e2" viewBox="-10 -10 20 20"><path d="M3.9,-8.1L3.7,-2L8.9,1.3L3,2.9L1.6,8.9L-1.9,3.8L-7.9,4.2L-4.2,-0.6L-6.5,-6.3L-0.7,-4.2Z"/></svg>
@@ -230,7 +270,8 @@
         <!-- Natal: festão com pisca-pisca (desenhado pelo js/main.js) e neve -->
         <div class="guirlanda so-natal" data-guirlanda></div>
         <div class="neve so-natal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <!-- Ano Novo: fogos e confete -->
+        <!-- Ano Novo: fogos (desenhados pelo js/main.js; os três abaixo ficam de reserva) e confete -->
+        <canvas class="fogos so-ano-novo" data-fogos></canvas>
         <svg class="fogo f1 so-ano-novo" viewBox="-50 -50 100 100"><use href="#i-fogo"/></svg>
         <svg class="fogo f2 so-ano-novo" viewBox="-50 -50 100 100"><use href="#i-fogo"/></svg>
         <svg class="fogo f3 so-ano-novo" viewBox="-50 -50 100 100"><use href="#i-fogo"/></svg>
@@ -263,52 +304,52 @@
 
         <!-- Ilustração: planeta listrado com anel, foguete e um dentinho (tema espaço genérico, sem personagens) -->
         <div class="hero-arte" aria-hidden="true">
-          <svg class="cena" viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <clipPath id="c-planeta"><circle cx="322" cy="262" r="116"/></clipPath>
+          <div class="cena" data-cena>
+            <svg class="cena-defs" width="0" height="0"><defs>
               <clipPath id="c-foguete"><path d="M0,-66 C25,-43 30,-5 23,46 L-23,46 C-30,-5 -25,-43 0,-66 Z"/></clipPath>
               <clipPath id="c-anel-frente"><rect x="60" y="262" width="530" height="90"/></clipPath>
               <clipPath id="c-lua"><circle cx="476" cy="86" r="30"/></clipPath>
-            </defs>
+            </defs></svg>
 
-            <!-- órbita e rota do foguete -->
-            <g fill="none" stroke="#3D1A4F" transform="rotate(-16 322 262)">
-              <ellipse cx="322" cy="262" rx="304" ry="142" stroke-width="1.2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".3"/>
-            </g>
-            <path class="cena-rota" d="M18,446 C104,384 60,262 128,186" fill="none" stroke="#CB077C" stroke-width="3" stroke-dasharray="1 12" stroke-linecap="round"/>
+            <!-- fundo: órbita, pontos de luz e a rota do foguete -->
+            <div class="cam" style="--prof:0.14;left:0%;top:0%;width:100%;height:100%"><svg class="cam-svg" viewBox="0 0 560 470">
+              <g fill="none" stroke="#3D1A4F" transform="rotate(-16 322 262)"><ellipse cx="322" cy="262" rx="304" ry="142" stroke-width="1.2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".3"/></g>
+              <path d="M56,95V113M47,104H65M49.7,97.7L62.3,110.3M49.7,110.3L62.3,97.7M530,293V307M523,300H537M525.1,295.1L534.9,304.9M525.1,304.9L534.9,295.1M120,393V407M113,400H127M115.1,395.1L124.9,404.9M115.1,404.9L124.9,395.1" fill="none" stroke="#3D1A4F" stroke-width="1.5" stroke-linecap="round" opacity=".45"/>
+              <circle cx="366" cy="96" r="3.5" fill="#FC7A8C"/><circle cx="34" cy="176" r="3.5" fill="#7DCEFC"/><circle cx="262" cy="446" r="4" fill="#FC7A8C"/><circle cx="540" cy="150" r="3" fill="#7DCEFC"/></svg>
+              <svg class="cam-svg cam-rota" viewBox="0 0 560 470"><path d="M18,446 C104,384 60,262 128,186" fill="none" stroke="#3D1A4F" stroke-width="3" stroke-dasharray="1 12" stroke-linecap="round" opacity=".55"/></svg></div>
+
+            <!-- estrelas: cada uma pisca no seu tempo -->
+            <div class="cam" style="--prof:0.55;left:0%;top:0%;width:100%;height:100%"><svg class="cam-estrela" style="left:39.286%;top:8.511%;width:6.429%;height:7.66%;--n:0" viewBox="220 40 36 36"><path d="M235.4,43.2L241.1,51.7L251.2,51L245,59L248.8,68.4L239.2,64.9L231.4,71.5L231.8,61.3L223.1,55.9L232.9,53.1Z" fill="#F7DB78" stroke="#CB077C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cam-estrela" style="left:92.321%;top:47.021%;width:3.929%;height:4.681%;--n:1" viewBox="517 221 22 22"><path d="M530.7,224.5L531.1,229.9L536,232.3L531,234.3L530.2,239.7L526.7,235.5L521.4,236.5L524.2,231.9L521.7,227.1L527,228.4Z" fill="#FC7A8C" stroke="#CB077C" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cam-estrela" style="left:34.107%;top:86.596%;width:4.643%;height:5.532%;--n:2" viewBox="191 407 26 26"><path d="M206.4,410.3L207.6,417L214,419.3L208,422.5L207.7,429.3L202.9,424.6L196.3,426.4L199.3,420.3L195.5,414.7L202.2,415.6Z" fill="#F7DB78" stroke="#CB077C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cam-estrela" style="left:10.357%;top:47.66%;width:4.286%;height:5.106%;--n:3" viewBox="58 224 24 24"><path d="M70.9,227L72.8,232.9L78.8,234.1L73.9,237.7L74.5,243.8L69.6,240.2L64,242.7L65.9,236.9L61.8,232.3L67.9,232.3Z" fill="#7DCEFC" stroke="#CB077C" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cam-estrela" style="left:68.125%;top:9.255%;width:3.75%;height:4.468%;--n:4" viewBox="381.5 43.5 21 21"><path d="M392,46.5L394.1,51.1L399.1,51.7L395.4,55.1L396.4,60.1L392,57.5L387.6,60.1L388.6,55.1L384.9,51.7L389.9,51.1Z" fill="#FC7A8C" stroke="#CB077C" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
 
             <!-- lua -->
-            <g class="cena-lua">
+            <div class="cam" style="--prof:0.4;left:78.571%;top:10.638%;width:12.857%;height:15.319%"><div class="cam-boia b2"><svg class="cam-svg cam-gira" viewBox="440 50 72 72">
               <circle cx="476" cy="86" r="30" fill="#F7DB78"/>
               <g clip-path="url(#c-lua)"><g transform="translate(446 56) scale(0.6) rotate(-22 50 50)" stroke="#CB077C" stroke-width="1.4" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M-30,42C5,30 35,50 68,38S112,30 130,36L130,52C110,48 88,62 62,56S4,44 -30,58Z" fill="#FC7A8C"/><path vector-effect="non-scaling-stroke" d="M-30,84C8,76 42,92 74,82S116,76 130,80L130,96C110,92 90,104 64,99S6,90 -30,102Z" fill="#FC7A8C"/></g></g>
-              <circle cx="476" cy="86" r="30" fill="none" stroke="#CB077C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-            </g>
+              <circle cx="476" cy="86" r="30" fill="none" stroke="#CB077C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div>
 
-            <!-- planeta com anel -->
-            <g class="cena-planeta">
-              <g transform="rotate(-16 322 262)"><path d="M108,262a214,58 0 1,0 428,0a214,58 0 1,0 -428,0ZM140,255a190,37 0 1,0 380,0a190,37 0 1,0 -380,0Z" fill="#CB077C" fill-rule="evenodd"/></g>
-              <circle cx="322" cy="262" r="116" fill="#7DCEFC"/>
-              <g clip-path="url(#c-planeta)"><g transform="translate(206 146) scale(2.320) rotate(-22 50 50)" stroke="#CB077C" stroke-width="2" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M-30,24C0,14 30,30 60,20S110,12 130,18L130,26C108,22 86,34 60,29S6,24 -30,34Z" fill="#F7DB78"/><path vector-effect="non-scaling-stroke" d="M-30,42C5,30 35,50 68,38S112,30 130,36L130,52C110,48 88,62 62,56S4,44 -30,58Z" fill="#FC7A8C"/><path vector-effect="non-scaling-stroke" d="M-30,66C10,56 40,72 72,62S114,56 130,60L130,68C112,66 90,78 66,73S8,66 -30,76Z" fill="#F7DB78"/><path vector-effect="non-scaling-stroke" d="M-30,84C8,76 42,92 74,82S116,76 130,80L130,96C110,92 90,104 64,99S6,90 -30,102Z" fill="#FC7A8C"/></g></g>
+            <!-- planeta: flutua devagar, o anel oscila e as listras se movem como nuvens -->
+            <div class="cam" style="--prof:0.28;left:19.286%;top:14.043%;width:76.429%;height:61.277%"><div class="cam-boia b3">
+              <svg class="cam-svg cam-anel" viewBox="108 66 428 288"><g transform="rotate(-16 322 262)"><path d="M108,262a214,58 0 1,0 428,0a214,58 0 1,0 -428,0ZM140,255a190,37 0 1,0 380,0a190,37 0 1,0 -380,0Z" fill="#CB077C" fill-rule="evenodd"/></g></svg>
+              <div class="planeta"><svg class="planeta-listras" viewBox="178 118 288 288"><g transform="translate(206 146) scale(2.320) rotate(-22 50 50)" stroke="#CB077C" stroke-width="2" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M-30,24C0,14 30,30 60,20S110,12 130,18L130,26C108,22 86,34 60,29S6,24 -30,34Z" fill="#F7DB78"/><path vector-effect="non-scaling-stroke" d="M-30,42C5,30 35,50 68,38S112,30 130,36L130,52C110,48 88,62 62,56S4,44 -30,58Z" fill="#FC7A8C"/><path vector-effect="non-scaling-stroke" d="M-30,66C10,56 40,72 72,62S114,56 130,60L130,68C112,66 90,78 66,73S8,66 -30,76Z" fill="#F7DB78"/><path vector-effect="non-scaling-stroke" d="M-30,84C8,76 42,92 74,82S116,76 130,80L130,96C110,92 90,104 64,99S6,90 -30,102Z" fill="#FC7A8C"/></g></svg></div>
+              <svg class="cam-svg" viewBox="108 66 428 288">
               <circle cx="322" cy="262" r="116" fill="none" stroke="#CB077C" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-              <g transform="rotate(-16 322 262)"><path d="M108,262a214,58 0 1,0 428,0a214,58 0 1,0 -428,0ZM140,255a190,37 0 1,0 380,0a190,37 0 1,0 -380,0Z" fill="#CB077C" fill-rule="evenodd" clip-path="url(#c-anel-frente)"/></g>
-
               <!-- Natal: gorro no planeta -->
               <g class="so-natal" transform="translate(290 162) rotate(-16)">
-                <path d="M-48,8 C-44,-50 -6,-86 40,-78 C66,-73 82,-52 84,-26 C74,-44 60,-50 50,-40 C42,-30 46,-12 48,8 Q0,-14 -48,8 Z" fill="#CB077C"/>
-                <path d="M40,-78 C66,-73 82,-52 84,-26 C74,-44 60,-50 50,-40 C56,-56 52,-70 40,-78 Z" fill="#FC7A8C"/>
+                <path d="M-48,8 C-44,-50 -6,-86 40,-78 C66,-73 82,-52 84,-26 C74,-44 60,-50 50,-40 C42,-30 46,-12 48,8 Q0,-14 -48,8 Z" fill="#FC7A8C" stroke="#CB077C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                <path d="M40,-78 C66,-73 82,-52 84,-26 C74,-44 60,-50 50,-40 C56,-56 52,-70 40,-78 Z" fill="#CB077C"/>
                 <path d="M-56,12 Q0,-14 56,12 Q61,22 55,31 Q0,6 -55,31 Q-61,22 -56,12 Z" fill="#fff" stroke="#CB077C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
                 <circle cx="86" cy="-21" r="13" fill="#fff" stroke="#CB077C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-              </g>
-            </g>
+              </g></svg>
+              <svg class="cam-svg cam-anel" viewBox="108 66 428 288"><g transform="rotate(-16 322 262)"><path d="M108,262a214,58 0 1,0 428,0a214,58 0 1,0 -428,0ZM140,255a190,37 0 1,0 380,0a190,37 0 1,0 -380,0Z" fill="#CB077C" fill-rule="evenodd" clip-path="url(#c-anel-frente)"/></g></svg>
+            </div></div>
 
-            <!-- dentinho em órbita -->
-            <g transform="translate(428 388) rotate(12) scale(1.9)"><path d="M7.6 2.5C5 2.5 3.4 4.6 3.4 7.3c0 2 .7 3.3 1.2 5.3.5 2 .6 4.2 1.2 6.3.3 1.2.9 2.6 1.9 2.6 1.3 0 1.5-1.9 1.8-3.6.3-1.6.8-3 2.5-3s2.2 1.4 2.5 3c.3 1.7.5 3.6 1.8 3.6 1 0 1.6-1.4 1.9-2.6.6-2.1.7-4.3 1.2-6.3.5-2 1.2-3.3 1.2-5.3 0-2.7-1.6-4.8-4.2-4.8-1.9 0-2.8 1-4.4 1s-2.5-1-4.4-1z" fill="#fff" stroke="#CB077C" stroke-width="1" stroke-linejoin="round"/></g>
+            <!-- dentinho -->
+            <div class="cam" style="--prof:0.7;left:75%;top:82.553%;width:9.286%;height:11.489%"><div class="cam-boia b4"><svg class="cam-svg cam-dente" viewBox="420 388 52 54"><g transform="translate(428 388) rotate(12) scale(1.9)"><path d="M7.6 2.5C5 2.5 3.4 4.6 3.4 7.3c0 2 .7 3.3 1.2 5.3.5 2 .6 4.2 1.2 6.3.3 1.2.9 2.6 1.9 2.6 1.3 0 1.5-1.9 1.8-3.6.3-1.6.8-3 2.5-3s2.2 1.4 2.5 3c.3 1.7.5 3.6 1.8 3.6 1 0 1.6-1.4 1.9-2.6.6-2.1.7-4.3 1.2-6.3.5-2 1.2-3.3 1.2-5.3 0-2.7-1.6-4.8-4.2-4.8-1.9 0-2.8 1-4.4 1s-2.5-1-4.4-1z" fill="#fff" stroke="#CB077C" stroke-width="1" stroke-linejoin="round"/></g></svg></div></div>
 
-            <!-- foguete -->
-            <g class="cena-foguete">
-              <g transform="translate(150 148) rotate(38)">
-                <path class="cena-chama" d="M-12,46 Q0,102 12,46 Z" fill="#F7DB78" stroke="#CB077C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-                <path class="cena-chama" d="M-6,46 Q0,76 6,46 Z" fill="#FC7A8C"/>
+            <!-- foguete: decola pela rota quando a página abre e depois fica à deriva -->
+            <div class="cam" style="--prof:1;left:12.5%;top:17.872%;width:23.929%;height:32.34%"><div class="cam-voo"><div class="cam-boia"><div class="cam-vai">
+              <svg class="cam-svg cam-chama" viewBox="70 84 134 152"><g transform="translate(150 148) rotate(38)"><path d="M-12,46 Q0,102 12,46 Z" fill="#F7DB78" stroke="#CB077C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-6,46 Q0,76 6,46 Z" fill="#FC7A8C"/></g></svg>
+              <svg class="cam-svg" viewBox="70 84 134 152"><g transform="translate(150 148) rotate(38)">
                 <path d="M-22,12 L-47,56 L-22,43 Z" fill="#FC7A8C" stroke="#CB077C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
                 <path d="M22,12 L47,56 L22,43 Z" fill="#FC7A8C" stroke="#CB077C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
                 <path d="M0,-66 C25,-43 30,-5 23,46 L-23,46 C-30,-5 -25,-43 0,-66 Z" fill="#7DCEFC"/>
@@ -321,24 +362,12 @@
                 <path d="M0,-66 C25,-43 30,-5 23,46 L-23,46 C-30,-5 -25,-43 0,-66 Z" fill="none" stroke="#CB077C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
                 <circle cx="0" cy="-2" r="13.5" fill="#fff" stroke="#CB077C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
                 <circle cx="0" cy="-2" r="7" fill="#7DCEFC" stroke="#CB077C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
-              </g>
-            </g>
+              </g></svg>
+            </div></div></div></div>
 
-            <!-- estrelas -->
-            <path d="M235.4,43.2L241.1,51.7L251.2,51L245,59L248.8,68.4L239.2,64.9L231.4,71.5L231.8,61.3L223.1,55.9L232.9,53.1Z" class="cena-estrela" fill="#CB077C"/>
-            <path d="M70.9,227L72.8,232.9L78.8,234.1L73.9,237.7L74.5,243.8L69.6,240.2L64,242.7L65.9,236.9L61.8,232.3L67.9,232.3Z" class="cena-estrela" fill="#CB077C"/>
-            <path d="M392,46.5L394.1,51.1L399.1,51.7L395.4,55.1L396.4,60.1L392,57.5L387.6,60.1L388.6,55.1L384.9,51.7L389.9,51.1Z" class="cena-estrela" fill="#FC7A8C" stroke="#CB077C" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-            <path d="M530.7,224.5L531.1,229.9L536,232.3L531,234.3L530.2,239.7L526.7,235.5L521.4,236.5L524.2,231.9L521.7,227.1L527,228.4Z" class="cena-estrela" fill="#CB077C"/>
-            <path d="M206.4,410.3L207.6,417L214,419.3L208,422.5L207.7,429.3L202.9,424.6L196.3,426.4L199.3,420.3L195.5,414.7L202.2,415.6Z" class="cena-estrela" fill="#F7DB78" stroke="#CB077C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
-            <path d="M56,95V113M47,104H65M49.7,97.7L62.3,110.3M49.7,110.3L62.3,97.7M530,293V307M523,300H537M525.1,295.1L534.9,304.9M525.1,304.9L534.9,295.1M120,393V407M113,400H127M115.1,395.1L124.9,404.9M115.1,404.9L124.9,395.1" fill="none" stroke="#CB077C" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
-            <circle cx="366" cy="96" r="3.5" fill="#FC7A8C"/><circle cx="34" cy="176" r="3.5" fill="#7DCEFC"/><circle cx="262" cy="446" r="4" fill="#FC7A8C"/><circle cx="540" cy="150" r="3" fill="#7DCEFC"/>
-
-            <!-- Ano Novo: fogos em dourado claro e magenta -->
-            <g class="so-ano-novo" fill="none" stroke-width="2.6" stroke-linecap="round">
-              <g class="cena-fogo" transform="translate(70 76)"><path d="M14,0H40M7,12.1L20,34.6M-7,12.1L-20,34.6M-14,0H-40M-7,-12.1L-20,-34.6M7,-12.1L20,-34.6" stroke="#CB077C"/><path d="M10.4,6L23.4,13.5M0,12V27M-10.4,6L-23.4,13.5M-10.4,-6L-23.4,-13.5M0,-12V-27M10.4,-6L23.4,-13.5" stroke="#F7DB78"/></g>
-              <g class="cena-fogo" transform="translate(512 352) scale(.8)"><path d="M14,0H40M7,12.1L20,34.6M-7,12.1L-20,34.6M-14,0H-40M-7,-12.1L-20,-34.6M7,-12.1L20,-34.6" stroke="#F7DB78"/><path d="M10.4,6L23.4,13.5M0,12V27M-10.4,6L-23.4,13.5M-10.4,-6L-23.4,-13.5M0,-12V-27M10.4,-6L23.4,-13.5" stroke="#CB077C"/></g>
-            </g>
-          </svg>
+            <!-- Ano Novo: fogos em dourado claro, azul e magenta -->
+            <div class="cam so-ano-novo" style="--prof:0.6;left:0%;top:0%;width:100%;height:100%"><svg class="cam-estouro" style="left:4.286%;top:6.383%;width:16.429%;height:19.574%" viewBox="24 30 92 92"><g fill="none" stroke-width="2.6" stroke-linecap="round" transform="translate(70 76) scale(1)"><path d="M14,0H40M7,12.1L20,34.6M-7,12.1L-20,34.6M-14,0H-40M-7,-12.1L-20,-34.6M7,-12.1L20,-34.6" stroke="#7DCEFC"/><path d="M10.4,6L23.4,13.5M0,12V27M-10.4,6L-23.4,13.5M-10.4,-6L-23.4,-13.5M0,-12V-27M10.4,-6L23.4,-13.5" stroke="#F7DB78"/></g></svg><svg class="cam-estouro" style="left:84.857%;top:67.064%;width:13.143%;height:15.66%" viewBox="475.2 315.2 73.60000000000001 73.60000000000001"><g fill="none" stroke-width="2.6" stroke-linecap="round" transform="translate(512 352) scale(0.8)"><path d="M14,0H40M7,12.1L20,34.6M-7,12.1L-20,34.6M-14,0H-40M-7,-12.1L-20,-34.6M7,-12.1L20,-34.6" stroke="#F7DB78"/><path d="M10.4,6L23.4,13.5M0,12V27M-10.4,6L-23.4,13.5M-10.4,-6L-23.4,-13.5M0,-12V-27M10.4,-6L23.4,-13.5" stroke="#CB077C"/></g></svg></div>
+          </div>
         </div>
       </div>
     </section>
@@ -366,40 +395,52 @@
     </section>
 
     <!-- ===== 3. NO TEMPO DA CRIANÇA ===== -->
-    <section class="secao faixa-azul tempo" id="tempo-da-crianca" aria-labelledby="t-tempo">
+    <section class="secao faixa-azul tempo" id="tempo-da-crianca" aria-labelledby="t-tempo" data-vivo>
       <div class="container">
         <div class="tempo-topo revelar">
-          <svg class="tempo-arte" viewBox="0 0 240 240" aria-hidden="true">
-            <defs><clipPath id="c-tempo"><circle cx="120" cy="120" r="46"/></clipPath></defs>
-            <circle cx="120" cy="120" r="100" fill="none" stroke="#CB077C" stroke-width="2" stroke-dasharray="1 10" stroke-linecap="round"/>
-            <circle cx="120" cy="120" r="46" fill="#7DCEFC"/>
-            <g clip-path="url(#c-tempo)"><g transform="translate(74 74) scale(0.920) rotate(-22 50 50)" stroke="#CB077C" stroke-width="1.5" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M-30,24C0,14 30,30 60,20S110,12 130,18L130,26C108,22 86,34 60,29S6,24 -30,34Z" fill="#F7DB78"/><path vector-effect="non-scaling-stroke" d="M-30,42C5,30 35,50 68,38S112,30 130,36L130,52C110,48 88,62 62,56S4,44 -30,58Z" fill="#FC7A8C"/><path vector-effect="non-scaling-stroke" d="M-30,66C10,56 40,72 72,62S114,56 130,60L130,68C112,66 90,78 66,73S8,66 -30,76Z" fill="#F7DB78"/><path vector-effect="non-scaling-stroke" d="M-30,84C8,76 42,92 74,82S116,76 130,80L130,96C110,92 90,104 64,99S6,90 -30,102Z" fill="#FC7A8C"/></g></g>
-            <circle cx="120" cy="120" r="46" fill="none" stroke="#CB077C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-            <g class="tempo-giro"><circle cx="120" cy="20" r="13" fill="#F7DB78" stroke="#CB077C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M120,211L122.5,216.6L128.6,217.2L124,221.3L125.3,227.3L120,224.2L114.7,227.3L116,221.3L111.4,217.2L117.5,216.6Z" fill="#CB077C"/></g>
-          </svg>
+          <span class="tempo-arte" aria-hidden="true">
+            <svg viewBox="0 0 240 240">
+              <defs><clipPath id="c-tempo"><circle cx="120" cy="120" r="46"/></clipPath></defs>
+              <circle cx="120" cy="120" r="100" fill="none" stroke="#CB077C" stroke-width="2" stroke-dasharray="1 10" stroke-linecap="round"/>
+              <circle cx="120" cy="120" r="46" fill="#7DCEFC"/>
+              <g clip-path="url(#c-tempo)"><g transform="translate(74 74) scale(0.920) rotate(-22 50 50)" stroke="#CB077C" stroke-width="1.5" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M-30,24C0,14 30,30 60,20S110,12 130,18L130,26C108,22 86,34 60,29S6,24 -30,34Z" fill="#F7DB78"/><path vector-effect="non-scaling-stroke" d="M-30,42C5,30 35,50 68,38S112,30 130,36L130,52C110,48 88,62 62,56S4,44 -30,58Z" fill="#FC7A8C"/><path vector-effect="non-scaling-stroke" d="M-30,66C10,56 40,72 72,62S114,56 130,60L130,68C112,66 90,78 66,73S8,66 -30,76Z" fill="#F7DB78"/><path vector-effect="non-scaling-stroke" d="M-30,84C8,76 42,92 74,82S116,76 130,80L130,96C110,92 90,104 64,99S6,90 -30,102Z" fill="#FC7A8C"/></g></g>
+              <circle cx="120" cy="120" r="46" fill="none" stroke="#CB077C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <svg class="tempo-giro" viewBox="0 0 240 240"><circle cx="120" cy="20" r="13" fill="#F7DB78" stroke="#CB077C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M120,211L122.5,216.6L128.6,217.2L124,221.3L125.3,227.3L120,224.2L114.7,227.3L116,221.3L111.4,217.2L117.5,216.6Z" fill="#CB077C"/></svg>
+          </span>
           <p class="olho"><svg aria-hidden="true"><use href="#i-orbita"/></svg>Nosso jeito de atender</p>
           <h2 id="t-tempo">No tempo <em>da criança</em></h2>
           <p class="lead">Cada criança tem o seu ritmo. Por isso, a consulta acontece com calma, sem correria.</p>
         </div>
 
-        <ul class="tempo-lista">
-          <li class="tempo-item revelar" style="--i:0">
-            <span class="ilustra" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-ritmo"/></svg></span>
-            <p><strong>Sem pressa:</strong> a consulta vai no ritmo do seu filho.</p>
-          </li>
-          <li class="tempo-item revelar" style="--i:1">
-            <span class="ilustra" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-conversa"/></svg></span>
-            <p><strong>Primeiro a gente conhece, conversa e brinca.</strong> Depois, cuida dos dentes.</p>
-          </li>
-          <li class="tempo-item revelar" style="--i:0">
-            <span class="ilustra" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-passos"/></svg></span>
-            <p><strong>Explicamos cada passo</strong> para você e para a criança.</p>
-          </li>
-          <li class="tempo-item revelar" style="--i:1">
-            <span class="ilustra" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-pausa"/></svg></span>
-            <p>Se o seu filho precisar de uma pausa, <strong>a gente para.</strong></p>
-          </li>
-        </ul>
+        <div class="tempo-caminho" data-caminho>
+          <div class="tempo-trilho" aria-hidden="true">
+            <span class="tempo-trilho-cheio" data-caminho-cheio></span>
+            <span class="tempo-viajante" data-caminho-viajante><svg viewBox="-12 -12 24 24"><path d="M0,-9.5L2.6,-3.6L9,-2.9L4.2,1.4L5.6,7.7L0,4.5L-5.6,7.7L-4.2,1.4L-9,-2.9L-2.6,-3.6Z"/></svg></span>
+          </div>
+          <ul class="tempo-lista">
+            <li class="tempo-item revelar" style="--i:0">
+              <span class="tempo-no" aria-hidden="true"></span>
+              <span class="ilustra" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-ritmo"/></svg></span>
+              <p><strong>Sem pressa:</strong> a consulta vai no ritmo do seu filho.</p>
+            </li>
+            <li class="tempo-item revelar" style="--i:1">
+              <span class="tempo-no" aria-hidden="true"></span>
+              <span class="ilustra" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-conversa"/></svg></span>
+              <p><strong>Primeiro a gente conhece, conversa e brinca.</strong> Depois, cuida dos dentes.</p>
+            </li>
+            <li class="tempo-item revelar" style="--i:0">
+              <span class="tempo-no" aria-hidden="true"></span>
+              <span class="ilustra" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-passos"/></svg></span>
+              <p><strong>Explicamos cada passo</strong> para você e para a criança.</p>
+            </li>
+            <li class="tempo-item revelar" style="--i:1">
+              <span class="tempo-no" aria-hidden="true"></span>
+              <span class="ilustra" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-pausa"/></svg></span>
+              <p>Se o seu filho precisar de uma pausa, <strong>a gente para.</strong></p>
+            </li>
+          </ul>
+        </div>
 
         <div class="centro-acao revelar">
           <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20filho." target="_blank" rel="noopener">
@@ -411,25 +452,25 @@
     </section>
 
     <!-- ===== CHAMADA DE ÉPOCA: NATAL (20/11 a 25/12) ===== -->
-    <section class="epoca so-natal" aria-labelledby="t-natal">
+    <section class="epoca so-natal" aria-labelledby="t-natal" data-vivo>
       <div class="container">
         <div class="epoca-cartao epoca-natal revelar">
           <div class="epoca-arte" aria-hidden="true">
             <svg viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg">
               <defs><clipPath id="c-bola"><circle cx="124" cy="112" r="44"/></clipPath></defs>
-              <g fill="none" stroke="#F7DB78" stroke-width="1.4"><path d="M124,0 V58"/><path d="M52,0 V34"/><path d="M178,0 V20"/></g>
-              <rect x="115" y="56" width="18" height="12" rx="3" fill="#F7DB78"/>
-              <g transform="rotate(-16 124 112)"><ellipse cx="124" cy="112" rx="62" ry="14" fill="none" stroke="#F7DB78" stroke-width="5.5"/></g>
+              <g fill="none" stroke="#3D1A4F" stroke-width="1.4"><path d="M124,0 V58"/><path d="M52,0 V34"/><path d="M178,0 V20"/></g>
+              <rect x="115" y="56" width="18" height="12" rx="3" fill="#3D1A4F"/>
+              <g transform="rotate(-16 124 112)"><ellipse cx="124" cy="112" rx="62" ry="14" fill="none" stroke="#CB077C" stroke-width="5.5"/></g>
               <circle cx="124" cy="112" r="44" fill="#FC7A8C"/>
               <g clip-path="url(#c-bola)">
                 <path d="M70,92 C92,80 110,100 134,90 S166,82 180,88 L180,100 C164,96 146,108 128,104 S92,94 70,106 Z" fill="#fff"/>
                 <path d="M70,122 C94,112 112,130 138,120 S168,114 180,118 L180,126 C164,124 148,136 130,132 S94,122 70,134 Z" fill="#F7DB78"/>
               </g>
-              <circle cx="124" cy="112" r="44" fill="none" stroke="#fff" stroke-width="1.6"/>
-              <g transform="rotate(-16 124 112)"><path d="M62,112 A62,14 0 0 0 186,112" fill="none" stroke="#F7DB78" stroke-width="5.5" stroke-linecap="round"/></g>
-              <path d="M50.2,35.1L56,45.1L67.5,45.1L59.8,53.7L63.4,64.6L52.8,59.9L43.5,66.7L44.7,55.2L35.4,48.5L46.7,46.1Z" fill="#F7DB78"/>
-              <path d="M179.6,21.1L181,27.1L186.9,28.7L181.7,32L181.9,38.1L177.3,34.2L171.5,36.3L173.8,30.6L170.1,25.8L176.1,26.2Z" fill="#fff"/>
-              <path d="M30,144V156M24,150H36M25.8,145.8L34.2,154.2M25.8,154.2L34.2,145.8M186,163V173M181,168H191M182.5,164.5L189.5,171.5M182.5,171.5L189.5,164.5" fill="none" stroke="#F7DB78" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="124" cy="112" r="44" fill="none" stroke="#3D1A4F" stroke-width="1.6"/>
+              <g transform="rotate(-16 124 112)"><path d="M62,112 A62,14 0 0 0 186,112" fill="none" stroke="#CB077C" stroke-width="5.5" stroke-linecap="round"/></g>
+              <path d="M50.2,35.1L56,45.1L67.5,45.1L59.8,53.7L63.4,64.6L52.8,59.9L43.5,66.7L44.7,55.2L35.4,48.5L46.7,46.1Z" fill="#F7DB78" stroke="#3D1A4F" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M179.6,21.1L181,27.1L186.9,28.7L181.7,32L181.9,38.1L177.3,34.2L171.5,36.3L173.8,30.6L170.1,25.8L176.1,26.2Z" fill="#fff" stroke="#3D1A4F" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M30,144V156M24,150H36M25.8,145.8L34.2,154.2M25.8,154.2L34.2,145.8M186,163V173M181,168H191M182.5,164.5L189.5,171.5M182.5,171.5L189.5,164.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="epoca-texto">
@@ -446,7 +487,7 @@
     </section>
 
     <!-- ===== CHAMADA DE ÉPOCA: ANO NOVO (26/12 a 31/12) ===== -->
-    <section class="epoca so-ano-novo" aria-labelledby="t-ano-novo">
+    <section class="epoca so-ano-novo" aria-labelledby="t-ano-novo" data-vivo>
       <div class="container">
         <div class="epoca-cartao epoca-ano-novo revelar">
           <div class="epoca-arte" aria-hidden="true">
@@ -584,10 +625,10 @@
     </section>
 
     <!-- ===== 6. CONHEÇA A DRA. PALOMA ===== -->
-    <section class="secao" id="dra-paloma" aria-labelledby="t-dra">
+    <section class="secao" id="dra-paloma" aria-labelledby="t-dra" data-vivo>
       <div class="container dra-grade">
         <figure class="dra-foto revelar">
-          <svg class="dra-anel dra-anel-tras" viewBox="0 0 400 200" aria-hidden="true"><path d="M4,100a196,62 0 1,0 392,0a196,62 0 1,0 -392,0ZM33,94a174,41 0 1,0 348,0a174,41 0 1,0 -348,0Z" fill="#CB077C" fill-rule="evenodd"/></svg>
+          <svg class="dra-anel dra-anel-tras" viewBox="0 0 400 200" aria-hidden="true"><path d="M4,100a196,62 0 1,0 392,0a196,62 0 1,0 -392,0ZM33,94a174,41 0 1,0 348,0a174,41 0 1,0 -348,0Z" fill="#F7DB78" stroke="#3D1A4F" stroke-width="2.2" stroke-linejoin="round" fill-rule="evenodd"/></svg>
           <!-- TROCAR: foto de frente da Dra. Paloma quando chegar -->
           <!-- Como trocar: a foto esperada é 02_fotos/dra_paloma/dra_paloma_frente.jpg (retrato do peito para cima).
                Salve a foto nova, quadrada, com os mesmos nomes dos arquivos abaixo (img/dra-paloma-420 e img/dra-paloma-620,
@@ -596,14 +637,18 @@
             <source type="image/webp" srcset="img/dra-paloma-420.webp 420w, img/dra-paloma-620.webp 620w" sizes="(min-width: 900px) 420px, (min-width: 560px) 400px, 78vw">
             <img src="img/dra-paloma-620.jpg" srcset="img/dra-paloma-420.jpg 420w, img/dra-paloma-620.jpg 620w" sizes="(min-width: 900px) 420px, (min-width: 560px) 400px, 78vw" width="620" height="620" loading="lazy" decoding="async" alt="Dra. Paloma de Villio, de máscara e jaleco com estampa de foguetes e planetas, durante um atendimento no consultório">
           </picture>
-          <svg class="dra-anel dra-anel-frente" viewBox="0 0 400 200" aria-hidden="true"><path d="M4,100a196,62 0 1,0 392,0a196,62 0 1,0 -392,0ZM33,94a174,41 0 1,0 348,0a174,41 0 1,0 -348,0Z" fill="#CB077C" fill-rule="evenodd"/></svg>
-          <svg class="carimbo" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="carimbo-volta" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
-            <circle cx="60" cy="60" r="59" fill="#F7DB78"/>
-            <circle cx="60" cy="60" r="31" fill="none" stroke="#CB077C" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/>
-            <g class="carimbo-giro"><text><textPath href="#carimbo-volta" textLength="262" lengthAdjust="spacing">ODONTOPEDIATRA • CRO/SP 148198 • CAIEIRAS •</textPath></text></g>
-            <g transform="translate(43.2 42.6) scale(1.4)"><path d="M7.6 2.5C5 2.5 3.4 4.6 3.4 7.3c0 2 .7 3.3 1.2 5.3.5 2 .6 4.2 1.2 6.3.3 1.2.9 2.6 1.9 2.6 1.3 0 1.5-1.9 1.8-3.6.3-1.6.8-3 2.5-3s2.2 1.4 2.5 3c.3 1.7.5 3.6 1.8 3.6 1 0 1.6-1.4 1.9-2.6.6-2.1.7-4.3 1.2-6.3.5-2 1.2-3.3 1.2-5.3 0-2.7-1.6-4.8-4.2-4.8-1.9 0-2.8 1-4.4 1s-2.5-1-4.4-1z" fill="#fff" stroke="#CB077C" stroke-width="1" stroke-linejoin="round"/></g>
-          </svg>
+          <svg class="dra-anel dra-anel-frente" viewBox="0 0 400 200" aria-hidden="true"><path d="M4,100a196,62 0 1,0 392,0a196,62 0 1,0 -392,0ZM33,94a174,41 0 1,0 348,0a174,41 0 1,0 -348,0Z" fill="#F7DB78" stroke="#3D1A4F" stroke-width="2.2" stroke-linejoin="round" fill-rule="evenodd"/></svg>
+          <span class="carimbo" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="59" fill="#F7DB78"/>
+              <circle cx="60" cy="60" r="31" fill="none" stroke="#CB077C" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/>
+              <g transform="translate(43.2 42.6) scale(1.4)"><path d="M7.6 2.5C5 2.5 3.4 4.6 3.4 7.3c0 2 .7 3.3 1.2 5.3.5 2 .6 4.2 1.2 6.3.3 1.2.9 2.6 1.9 2.6 1.3 0 1.5-1.9 1.8-3.6.3-1.6.8-3 2.5-3s2.2 1.4 2.5 3c.3 1.7.5 3.6 1.8 3.6 1 0 1.6-1.4 1.9-2.6.6-2.1.7-4.3 1.2-6.3.5-2 1.2-3.3 1.2-5.3 0-2.7-1.6-4.8-4.2-4.8-1.9 0-2.8 1-4.4 1s-2.5-1-4.4-1z" fill="#fff" stroke="#CB077C" stroke-width="1" stroke-linejoin="round"/></g>
+            </svg>
+            <svg class="carimbo-giro" viewBox="0 0 120 120">
+              <defs><path id="carimbo-volta" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
+              <text><textPath href="#carimbo-volta" textLength="262" lengthAdjust="spacing">ODONTOPEDIATRA • CRO/SP 148198 • CAIEIRAS •</textPath></text>
+            </svg>
+          </span>
         </figure>
 
         <div class="dra-texto revelar" style="--i:1">
@@ -767,7 +812,7 @@
       <section class="secao so-depoimentos" aria-labelledby="t-depoimentos">
         <div class="container">
           <div class="depo-topo revelar">
-            <p class="nota-numero" aria-hidden="true">4,9</p>
+            <p class="nota-numero" aria-hidden="true" data-conta="4.9">4,9</p>
             <div>
               <p class="olho"><svg aria-hidden="true"><use href="#i-orbita"/></svg>O que os pais dizem</p>
               <h2 id="t-depoimentos">Nota 4,9 no Google, <em>com 61 avaliações</em></h2>
@@ -945,7 +990,8 @@
     </section>
 
     <!-- ===== CHAMADA FINAL ===== -->
-    <section class="final" aria-labelledby="t-final">
+    <section class="final" aria-labelledby="t-final" data-vivo>
+      <span class="cadentes" aria-hidden="true"><i></i><i></i><i></i></span>
       <svg class="final-orbitas" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g fill="none" stroke="#fff" transform="rotate(-10 600 260)">
           <ellipse cx="600" cy="260" rx="520" ry="150" stroke-width="1.2" opacity=".28"/>
@@ -968,7 +1014,7 @@
 
   <!-- ===== RODAPÉ (fundo branco, para o logo original) ===== -->
   <footer class="rodape">
-    <div class="rodape-listras" aria-hidden="true"></div>
+    <div class="rodape-listras" aria-hidden="true" data-vivo><span></span></div>
     <div class="container rodape-grade">
       <div class="rodape-marca">
         <a class="marca marca-rodape" href="#inicio" aria-label="Odontoplanet Odontopediatria: voltar ao início">
@@ -1034,6 +1080,6 @@
     </figure>
   </dialog>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.min.js" defer></script>
 </body>
 </html>
