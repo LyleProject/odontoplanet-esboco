@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://odontoplanetoficial.com.br/sitemap.xml

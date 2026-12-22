@@ -6,13 +6,17 @@
    Mobile first. Versões de época controladas por [data-tema] na tag <html>.
    ========================================================================== */
 
-/* Adventure (Pixel Sagas): só os arquivos de web. Licença em fonts/Font License.txt */
+/* Adventure (Pixel Sagas): só os arquivos de web. Licença em fonts/LICENCA-FONTES.txt */
 @font-face { font-family: 'Roboto de espera'; src: local('Arial'); size-adjust: 100.3%; ascent-override: 92.5%; descent-override: 24.3%; line-gap-override: 0%; }
 @font-face {
   font-family: 'Adventure';
   src: url('../fonts/adventure.woff2') format('woff2'), url('../fonts/adventure.woff') format('woff');
   font-weight: 400; font-style: normal; font-display: swap;
 }
+
+/* Roboto (licença livre), guardada no próprio site */
+@font-face { font-family: 'Roboto'; src: url('../fonts/roboto-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Roboto'; src: url('../fonts/roboto-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 
 :root {
   /* cores do logo: as únicas do site */
@@ -933,3 +937,20 @@ h2 em, .tempo-item strong { transition: background-size 1s var(--fluido) .45s; }
   .convite { grid-template-columns: 6fr 5fr; gap: 72px; align-items: center; margin-top: 72px; }
   .final-retrato { width: 220px; height: 220px; }
 }
+
+/* ---------- política de privacidade e página não encontrada ---------- */
+.legal-topo { padding: 16px 0; border-bottom: 1px solid var(--linha); }
+.legal-topo .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.legal { max-width: 760px; padding: 44px 0 64px; }
+.legal h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; margin-bottom: 12px; }
+.legal h2 { font: 500 1.25rem/1.3 var(--fonte-secundaria); letter-spacing: 0; margin: 32px 0 10px; }
+.legal ul { margin: 0 0 1em; padding-left: 1.2em; }
+.legal li { margin-bottom: .5em; }
+.legal .data { color: var(--texto-suave); }
+.legal .volta { margin-top: 36px; }
+.legal-fim { border-top: 1px solid var(--linha); padding: 20px 0; text-align: center; color: var(--texto-suave); }
+.legal-fim p { margin: 0; }
+.legal.centro { text-align: center; }
+.nw { white-space: nowrap; }
+/* celulares bem estreitos: a barra de confiança não passa da tela */
+@media (max-width: 359px) { .confianca-lista li { gap: 7px; } .confianca-ico { width: 32px; height: 32px; } .confianca-texto { min-width: 0; } .confianca-texto strong { font-size: .8rem; } }

@@ -1,20 +1,13 @@
 <!DOCTYPE html>
-<!--
-  ODONTOPLANET - esboço do site (HTML, CSS e JS puros)
-  - data-tema: "normal" | "natal" | "ano-novo". É trocado sozinho pela data (script logo abaixo)
-    e também por ?tema=natal, ?tema=ano-novo ou ?tema=normal no endereço.
-  - data-depoimentos: "sim" mostra o carrossel de depoimentos; "nao" esconde o carrossel
-    e mostra só o bloco "Nota 4,9 no Google" (ver a seção DEPOIMENTOS mais abaixo).
-  - O nome Odontoplanet aparece sempre como imagem do logo original (img/logo-odontoplanet-*).
-    e por "ATIVAR" (seção de antes e depois, que está escondida).
--->
 <html lang="pt-BR" data-tema="normal" data-depoimentos="nao">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Odontoplanet | Odontopediatra em Caieiras - Dra. Paloma de Villio</title>
   <meta name="description" content="Odontopediatra em Caieiras/SP: dentista infantil para bebês e crianças. Primeira consulta, prevenção e limpeza, tratamento de cárie e mais. Agende pelo WhatsApp.">
-  <link rel="canonical" href="https://lyleproject.github.io/odontoplanet-esboco/">
+  <link rel="canonical" href="https://odontoplanetoficial.com.br/">
   <meta name="theme-color" content="#FFFFFF">
 
   <!-- Prévia do link (WhatsApp, Instagram, Facebook) -->
@@ -23,8 +16,8 @@
   <meta property="og:site_name" content="Odontoplanet">
   <meta property="og:title" content="Odontoplanet | Odontopediatra em Caieiras">
   <meta property="og:description" content="Atendimento que respeita o tempo do seu filho: sem pressa, com paciência e muita explicação para os pais. Agende pelo WhatsApp.">
-  <meta property="og:url" content="https://lyleproject.github.io/odontoplanet-esboco/">
-  <meta property="og:image" content="https://lyleproject.github.io/odontoplanet-esboco/og.jpg?v=3">
+  <meta property="og:url" content="https://odontoplanetoficial.com.br/">
+  <meta property="og:image" content="https://odontoplanetoficial.com.br/og.jpg?v=3">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -37,73 +30,25 @@
   <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Fontes: Adventure nos títulos (arquivo do próprio site) e Roboto nos textos (Google Fonts) -->
+  <!-- Fontes do próprio site: Adventure nos títulos e Roboto nos textos -->
   <link rel="preload" href="fonts/adventure.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap"></noscript>
+  <link rel="preload" href="fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Versão de época: definida antes de desenhar a página, para não piscar -->
-  <script>
-    (function () {
-      var raiz = document.documentElement;
-      var nomes = { 'natal': 'natal', 'ano-novo': 'ano-novo', 'anonovo': 'ano-novo', 'normal': 'normal' };
-      var cores = { 'natal': '#3D1A4F', 'ano-novo': '#3D1A4F', 'normal': '#FFFFFF' };
-
-      // Natal: 20/11 a 25/12 | Ano Novo: 26/12 a 31/12 | Normal: o resto do ano
-      function temaPorData(mes, dia) {
-        if ((mes === 11 && dia >= 20) || (mes === 12 && dia <= 25)) return 'natal';
-        if (mes === 12 && dia >= 26) return 'ano-novo';
-        return 'normal';
-      }
-      function hojeEmSaoPaulo() {
-        var agora = new Date(), mes = agora.getMonth() + 1, dia = agora.getDate(), ano = agora.getFullYear();
-        try {
-          var partes = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(agora);
-          for (var i = 0; i < partes.length; i++) {
-            if (partes[i].type === 'month') mes = +partes[i].value;
-            if (partes[i].type === 'day') dia = +partes[i].value;
-            if (partes[i].type === 'year') ano = +partes[i].value;
-          }
-        } catch (e) {}
-        return { mes: mes, dia: dia, ano: ano };
-      }
-      function parametro(nome) {
-        var m = new RegExp('[?&]' + nome + '=([^&#]*)').exec(location.search);
-        return m ? decodeURIComponent(m[1]).toLowerCase() : null;
-      }
-      function aplicarTema(tema) {
-        raiz.setAttribute('data-tema', tema);
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', cores[tema]);
-      }
-
-      var hoje = hojeEmSaoPaulo();
-      var temaDaData = temaPorData(hoje.mes, hoje.dia);
-      var pedido = nomes[parametro('tema')];
-      aplicarTema(pedido || temaDaData);
-
-      var depo = parametro('depoimentos');
-      if (depo === 'nao' || depo === 'sim') raiz.setAttribute('data-depoimentos', depo);
-
-      window.Odontoplanet = { temaPorData: temaPorData, temaDaData: temaDaData, aplicarTema: aplicarTema, anoQueVem: hoje.ano + 1 };
-    })();
-  </script>
+  <script src="js/tema.js?v=4"></script>
 
   <!-- css/style.min.css é o css/style.css compactado; js/main.min.js é o js/main.js compactado (veja o README) -->
-  <link rel="stylesheet" href="css/style.min.css?v=3">
+  <link rel="stylesheet" href="css/style.min.css?v=4">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Dentist",
-    "@id": "https://lyleproject.github.io/odontoplanet-esboco/#consultorio",
+    "@id": "https://odontoplanetoficial.com.br/#consultorio",
     "name": "Odontoplanet - Odontopediatria",
     "description": "Consultório de odontopediatria da Dra. Paloma de Villio em Caieiras/SP: primeira consulta e avaliação, prevenção e limpeza, tratamento de cárie, atendimento a bebês e atendimento com sedação.",
-    "url": "https://lyleproject.github.io/odontoplanet-esboco/",
-    "image": "https://lyleproject.github.io/odontoplanet-esboco/og.jpg?v=3",
+    "url": "https://odontoplanetoficial.com.br/",
+    "image": "https://odontoplanetoficial.com.br/og.jpg?v=3",
     "telephone": "+55-11-94369-0214",
     "address": {
       "@type": "PostalAddress",
@@ -239,7 +184,7 @@
         <a href="#depoimentos">Avaliações</a>
         <a href="#contato">Contato</a>
       </nav>
-      <a class="btn btn-whats btn-p topo-cta" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+      <a class="btn btn-whats btn-p topo-cta" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer">
         <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
         <span>Agendar</span>
       </a>
@@ -286,7 +231,7 @@
           <h1 id="t-hero">Odontopediatria <span class="h1-linha">em <span class="h1-orbita">Caieiras<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M22,62 C6,30 96,8 190,10 C262,12 300,34 290,58 C280,84 168,96 84,88 C36,83 4,68 18,46"/></svg></span></span></h1>
           <p class="hero-sub">Aqui, o atendimento respeita o tempo do seu filho: sem pressa, com paciência e muita explicação para os pais.</p>
           <div class="hero-acoes">
-            <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+            <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
               Agendar pelo WhatsApp
             </a>
@@ -463,7 +408,7 @@
         </div>
 
         <div class="centro-acao revelar">
-          <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20filho." target="_blank" rel="noopener">
+          <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20filho." target="_blank" rel="noopener noreferrer">
             <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Agendar pelo WhatsApp
           </a>
@@ -497,7 +442,7 @@
             <p class="olho olho-claro"><svg aria-hidden="true"><use href="#i-orbita"/></svg>Especial de Natal</p>
             <h2 id="t-natal">Sorrisos prontos para as festas: agende a consulta do seu pequeno</h2>
             <p>Fale com a recepção pelo WhatsApp e escolha um horário que funcione para a família.</p>
-            <a class="btn btn-claro" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20filho." target="_blank" rel="noopener">
+            <a class="btn btn-claro" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20filho." target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
               Agendar pelo WhatsApp
             </a>
@@ -519,7 +464,7 @@
             <p class="olho olho-claro"><svg aria-hidden="true"><use href="#i-orbita"/></svg>Começo de ano</p>
             <h2 id="t-ano-novo">Comece o ano cuidando do sorriso do seu filho</h2>
             <p>Fale com a recepção pelo WhatsApp e escolha um horário que funcione para a família.</p>
-            <a class="btn btn-claro" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20filho." target="_blank" rel="noopener">
+            <a class="btn btn-claro" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20filho." target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
               Agendar pelo WhatsApp
             </a>
@@ -582,7 +527,7 @@
             <span class="ilustra" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-telescopio"/></svg></span>
             <h3>Primeira consulta e avaliação</h3>
             <p>Uma conversa tranquila para conhecer a criança, avaliar os dentinhos e explicar tudo aos pais.</p>
-            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20a%20primeira%20consulta%20do%20meu%20filho." target="_blank" rel="noopener">
+            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20a%20primeira%20consulta%20do%20meu%20filho." target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
               <span>Agendar pelo WhatsApp<span class="sr">: primeira consulta e avaliação</span></span>
               <svg class="trat-seta" aria-hidden="true"><use href="#i-seta"/></svg>
@@ -592,7 +537,7 @@
             <span class="ilustra" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-estrelas"/></svg></span>
             <h3>Prevenção e limpeza</h3>
             <p>Limpeza e orientação de escovação para cuidar do sorriso no dia a dia.</p>
-            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20de%20preven%C3%A7%C3%A3o%20e%20limpeza%20para%20meu%20filho." target="_blank" rel="noopener">
+            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20de%20preven%C3%A7%C3%A3o%20e%20limpeza%20para%20meu%20filho." target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
               <span>Agendar pelo WhatsApp<span class="sr">: prevenção e limpeza</span></span>
               <svg class="trat-seta" aria-hidden="true"><use href="#i-seta"/></svg>
@@ -602,7 +547,7 @@
             <span class="ilustra" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-planeta"/></svg></span>
             <h3>Tratamento de cárie</h3>
             <p>Cuidado com paciência e explicação de cada etapa, para a criança e para os pais.</p>
-            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20tratamento%20de%20c%C3%A1rie." target="_blank" rel="noopener">
+            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20tratamento%20de%20c%C3%A1rie." target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
               <span>Agendar pelo WhatsApp<span class="sr">: tratamento de cárie</span></span>
               <svg class="trat-seta" aria-hidden="true"><use href="#i-seta"/></svg>
@@ -612,7 +557,7 @@
             <span class="ilustra" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-lua"/></svg></span>
             <h3>Atendimento a bebês</h3>
             <p>Acompanhamento desde os primeiros dentinhos, com orientação para a família.</p>
-            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20beb%C3%AA." target="_blank" rel="noopener">
+            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20beb%C3%AA." target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
               <span>Agendar pelo WhatsApp<span class="sr">: atendimento a bebês</span></span>
               <svg class="trat-seta" aria-hidden="true"><use href="#i-seta"/></svg>
@@ -622,7 +567,7 @@
             <span class="ilustra" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-capacete"/></svg></span>
             <h3>Atendimento com sedação</h3>
             <p>Quando indicado, trabalhamos com sedação, acompanhada por um cirurgião-dentista habilitado e sua equipe.</p>
-            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20atendimento%20com%20seda%C3%A7%C3%A3o." target="_blank" rel="noopener">
+            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20atendimento%20com%20seda%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
               <span>Saber mais pelo WhatsApp<span class="sr">: atendimento com sedação</span></span>
               <svg class="trat-seta" aria-hidden="true"><use href="#i-seta"/></svg>
@@ -632,7 +577,7 @@
             <span class="ilustra" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-cometa"/></svg></span>
             <h3>Tchau, chupeta</h3>
             <p>Orientação para a família na hora de se despedir da chupeta.</p>
-            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Tchau%2C%20chupeta." target="_blank" rel="noopener">
+            <a class="trat-link" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Tchau%2C%20chupeta." target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
               <span>Saber mais pelo WhatsApp<span class="sr">: Tchau, chupeta</span></span>
               <svg class="trat-seta" aria-hidden="true"><use href="#i-seta"/></svg>
@@ -679,11 +624,11 @@
             <li>Explicações claras</li>
           </ul>
           <div class="dra-acoes">
-            <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Dra.%20Paloma." target="_blank" rel="noopener">
+            <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Dra.%20Paloma." target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
               Agendar com a Dra. Paloma
             </a>
-            <a class="link-insta" href="https://www.instagram.com/dra.palomavillio/" target="_blank" rel="noopener">
+            <a class="link-insta" href="https://www.instagram.com/dra.palomavillio/" target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true"><use href="#i-instagram"/></svg>
               @dra.palomavillio
             </a>
@@ -794,49 +739,6 @@
       </div>
     </section>
 
-    <!-- ===== ALGUNS CASOS ATENDIDOS (antes e depois): seção pronta, mas ESCONDIDA ===== -->
-    <!-- ATIVAR quando chegarem as fotos de antes e depois -->
-    <!-- Como ativar:
-         1. As fotos chegam em 02_fotos/antes_depois/ (caso1_antes.jpg, caso1_depois.jpg, ...). Só boca e dentes, nunca rosto de criança.
-            Só casos da própria Dra. Paloma, com autorização por escrito do responsável.
-         2. Salve cada foto em img/casos/ (largura de 800 px basta).
-         3. Tire o comentário do cartão modelo abaixo, um cartão por caso, e troque os nomes dos arquivos.
-         4. Apague o atributo hidden da tag section.
-         Sem título sensacionalista e sem promessa de resultado. Nunca publicar com imagem de exemplo. -->
-    <section class="secao casos" id="casos" aria-labelledby="t-casos" hidden>
-      <div class="container">
-        <div class="cabecalho revelar">
-          <p class="olho"><svg aria-hidden="true"><use href="#i-orbita"/></svg>Antes e depois</p>
-          <h2 id="t-casos">Alguns casos <em>atendidos</em></h2>
-        </div>
-
-        <ul class="casos-lista">
-          <!-- CARTÃO MODELO (um por caso):
-          <li class="caso revelar">
-            <figure>
-              <div class="caso-fotos">
-                <div class="caso-lado">
-                  <span class="caso-rotulo">Antes</span>
-                  <img src="img/casos/caso1-antes.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Caso 1, antes do tratamento: foto aproximada dos dentes">
-                </div>
-                <div class="caso-lado">
-                  <span class="caso-rotulo">Depois</span>
-                  <img src="img/casos/caso1-depois.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Caso 1, depois do tratamento: foto aproximada dos dentes">
-                </div>
-              </div>
-              <figcaption>Caso 1</figcaption>
-            </figure>
-          </li>
-          -->
-        </ul>
-
-        <div class="casos-rodape">
-          <p class="casos-nota">Imagens publicadas com autorização dos responsáveis. Cada caso é único.</p>
-          <p class="casos-assinatura">Dra. Paloma de Villio - Odontopediatra - CRO/SP 148198</p>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== 8. O QUE OS PAIS DIZEM ===== -->
     <div id="depoimentos">
 
@@ -896,7 +798,7 @@
           <div class="convite-texto revelar" style="--i:1">
             <h3>A Dra. Paloma espera por vocês</h3>
             <p>Conte a idade do seu filho e escolha com a recepção o melhor horário para a primeira visita.</p>
-            <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20a%20primeira%20consulta%20do%20meu%20filho." target="_blank" rel="noopener">
+            <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20a%20primeira%20consulta%20do%20meu%20filho." target="_blank" rel="noopener noreferrer">
             <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Agendar a primeira consulta
           </a>
@@ -932,14 +834,14 @@
             </div>
             <div class="contato-item">
               <h3><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</h3>
-              <p><a class="link-fone" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">(11) 94369-0214</a></p>
+              <p><a class="link-fone" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer">(11) 94369-0214</a></p>
             </div>
             <div class="contato-acoes">
-              <a class="btn btn-contorno" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Prof.%20Carvalho%20Pinto%2C%20220%20-%20Centro%2C%20Caieiras%20-%20SP%2C%2007700-210" target="_blank" rel="noopener">
+              <a class="btn btn-contorno" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Prof.%20Carvalho%20Pinto%2C%20220%20-%20Centro%2C%20Caieiras%20-%20SP%2C%2007700-210" target="_blank" rel="noopener noreferrer">
                 <svg aria-hidden="true"><use href="#i-rota"/></svg>
                 Como chegar
               </a>
-              <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+              <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer">
                 <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
                 Agendar pelo WhatsApp
               </a>
@@ -975,7 +877,7 @@
         </div>
         <h2 id="t-final">Vamos agendar a <em>primeira consulta?</em></h2>
         <p>Chame a recepção no WhatsApp. A gente explica tudo com calma.</p>
-        <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+        <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer">
           <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
           Agendar pelo WhatsApp
         </a>
@@ -1004,14 +906,14 @@
           Centro · Caieiras/SP · CEP 07700-210
         </address>
         <p>Segunda a sexta, das 9h30 às 18h</p>
-        <p><a href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp: (11) 94369-0214</a></p>
+        <p><a href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer">WhatsApp: (11) 94369-0214</a></p>
       </div>
 
       <div>
         <h2 class="rodape-titulo">Instagram</h2>
         <ul class="rodape-redes">
-          <li><a href="https://www.instagram.com/dra.palomavillio/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>@dra.palomavillio</a></li>
-          <li><a href="https://www.instagram.com/odontoplanet.oficial/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>@odontoplanet.oficial</a></li>
+          <li><a href="https://www.instagram.com/dra.palomavillio/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-instagram"/></svg>@dra.palomavillio</a></li>
+          <li><a href="https://www.instagram.com/odontoplanet.oficial/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-instagram"/></svg>@odontoplanet.oficial</a></li>
         </ul>
       </div>
     </div>
@@ -1023,24 +925,15 @@
 
     <div class="container rodape-fim">
       <p>© <span data-ano>2026</span> Odontoplanet. Todos os direitos reservados.</p>
+      <p><a href="politica-de-privacidade.html">Política de privacidade</a></p>
       <p>Site desenvolvido por Lyle</p>
     </div>
   </footer>
 
   <!-- ===== BOTÃO FLUTUANTE DE WHATSAPP ===== -->
-  <a class="whats-flutuante" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Conversar com o Odontoplanet pelo WhatsApp">
+  <a class="whats-flutuante" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" aria-label="Conversar com o Odontoplanet pelo WhatsApp">
     <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
   </a>
-
-  <!-- ===== SELETOR "PRÉVIA" DAS VERSÕES DE ÉPOCA ===== -->
-  <div class="previa" data-previa>
-    <div class="previa-opcoes" id="previa-opcoes" role="group" aria-label="Prévia das versões de época" hidden>
-      <button type="button" data-tema-opcao="natal" aria-pressed="false">Natal</button>
-      <button type="button" data-tema-opcao="ano-novo" aria-pressed="false">Ano Novo</button>
-      <button type="button" data-tema-opcao="normal" aria-pressed="false">Normal</button>
-    </div>
-    <button type="button" class="previa-botao" aria-expanded="false" aria-controls="previa-opcoes">Prévia</button>
-  </div>
 
   <!-- ===== FOTO AMPLIADA (galeria) ===== -->
   <dialog class="ampliada" id="ampliada" aria-label="Foto ampliada">
@@ -1051,6 +944,6 @@
     </figure>
   </dialog>
 
-  <script src="js/main.min.js" defer></script>
+  <script src="js/main.min.js?v=4" defer></script>
 </body>
 </html>
