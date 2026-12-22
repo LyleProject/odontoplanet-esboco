@@ -6,10 +6,9 @@
   - data-depoimentos: "sim" mostra o carrossel de depoimentos; "nao" esconde o carrossel
     e mostra só o bloco "Nota 4,9 no Google" (ver a seção DEPOIMENTOS mais abaixo).
   - O nome Odontoplanet aparece sempre como imagem do logo original (img/logo-odontoplanet-*).
-  - Pendências marcadas no código: procure por "TROCAR" (foto de frente da Dra. Paloma)
     e por "ATIVAR" (seção de antes e depois, que está escondida).
 -->
-<html lang="pt-BR" data-tema="normal" data-depoimentos="sim">
+<html lang="pt-BR" data-tema="normal" data-depoimentos="nao">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,11 +24,11 @@
   <meta property="og:title" content="Odontoplanet | Odontopediatra em Caieiras">
   <meta property="og:description" content="Atendimento que respeita o tempo do seu filho: sem pressa, com paciência e muita explicação para os pais. Agende pelo WhatsApp.">
   <meta property="og:url" content="https://lyleproject.github.io/odontoplanet-esboco/">
-  <meta property="og:image" content="https://lyleproject.github.io/odontoplanet-esboco/og.jpg">
+  <meta property="og:image" content="https://lyleproject.github.io/odontoplanet-esboco/og.jpg?v=3">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Logotipo do Odontoplanet Odontopediatria e a Dra. Paloma de Villio em atendimento, em Caieiras">
+  <meta property="og:image:alt" content="Logotipo do Odontoplanet Odontopediatria e a Dra. Paloma de Villio, em Caieiras">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Ícone: o dente com o anel, recortado do logo original -->
@@ -94,7 +93,7 @@
   </script>
 
   <!-- css/style.min.css é o css/style.css compactado; js/main.min.js é o js/main.js compactado (veja o README) -->
-  <link rel="stylesheet" href="css/style.min.css">
+  <link rel="stylesheet" href="css/style.min.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -104,7 +103,7 @@
     "name": "Odontoplanet - Odontopediatria",
     "description": "Consultório de odontopediatria da Dra. Paloma de Villio em Caieiras/SP: primeira consulta e avaliação, prevenção e limpeza, tratamento de cárie, atendimento a bebês e atendimento com anestesista.",
     "url": "https://lyleproject.github.io/odontoplanet-esboco/",
-    "image": "https://lyleproject.github.io/odontoplanet-esboco/og.jpg",
+    "image": "https://lyleproject.github.io/odontoplanet-esboco/og.jpg?v=3",
     "telephone": "+55-11-94369-0214",
     "address": {
       "@type": "PostalAddress",
@@ -442,6 +441,27 @@
           </ul>
         </div>
 
+        <div class="jeito-fotos">
+          <figure class="revelar" style="--i:0">
+            <div class="moldura">
+            <picture>
+              <source type="image/webp" srcset="img/jeito-dentinhos-560.webp 560w, img/jeito-dentinhos-1080.webp 1080w" sizes="(min-width: 760px) 560px, 92vw">
+              <img src="img/jeito-dentinhos-1080.jpg" srcset="img/jeito-dentinhos-560.jpg 560w, img/jeito-dentinhos-1080.jpg 1080w" sizes="(min-width: 760px) 560px, 92vw" width="1080" height="1080" loading="lazy" decoding="async" alt="Dra. Paloma mostra um modelo de dentes a uma menina, que aparece de costas">
+            </picture>
+            </div>
+            <figcaption>Brincando, a criança conhece os dentinhos.</figcaption>
+          </figure>
+          <figure class="revelar" style="--i:1">
+            <div class="moldura">
+            <picture>
+              <source type="image/webp" srcset="img/jeito-orientacao-560.webp 560w, img/jeito-orientacao-1080.webp 1080w" sizes="(min-width: 760px) 560px, 92vw">
+              <img src="img/jeito-orientacao-1080.jpg" srcset="img/jeito-orientacao-560.jpg 560w, img/jeito-orientacao-1080.jpg 1080w" sizes="(min-width: 760px) 560px, 92vw" width="1080" height="1080" loading="lazy" decoding="async" alt="Dra. Paloma explica a alimentação com um tablet para uma menina, que aparece de costas">
+            </picture>
+            </div>
+            <figcaption>Com imagens, a orientação fica fácil de entender.</figcaption>
+          </figure>
+        </div>
+
         <div class="centro-acao revelar">
           <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20filho." target="_blank" rel="noopener">
             <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
@@ -629,14 +649,10 @@
       <div class="container dra-grade">
         <figure class="dra-foto revelar">
           <svg class="dra-anel dra-anel-tras" viewBox="0 0 400 200" aria-hidden="true"><path d="M4,100a196,62 0 1,0 392,0a196,62 0 1,0 -392,0ZM33,94a174,41 0 1,0 348,0a174,41 0 1,0 -348,0Z" fill="#F7DB78" stroke="#3D1A4F" stroke-width="2.2" stroke-linejoin="round" fill-rule="evenodd"/></svg>
-          <!-- TROCAR: foto de frente da Dra. Paloma quando chegar -->
-          <!-- Como trocar: a foto esperada é 02_fotos/dra_paloma/dra_paloma_frente.jpg (retrato do peito para cima).
-               Salve a foto nova, quadrada, com os mesmos nomes dos arquivos abaixo (img/dra-paloma-420 e img/dra-paloma-620,
-               em .webp e .jpg) e atualize o texto do "alt". O recorte redondo e o anel são feitos pelo CSS. -->
           <picture class="dra-retrato">
-            <source type="image/webp" srcset="img/dra-paloma-420.webp 420w, img/dra-paloma-620.webp 620w" sizes="(min-width: 900px) 420px, (min-width: 560px) 400px, 78vw">
-            <img src="img/dra-paloma-620.jpg" srcset="img/dra-paloma-420.jpg 420w, img/dra-paloma-620.jpg 620w" sizes="(min-width: 900px) 420px, (min-width: 560px) 400px, 78vw" width="620" height="620" loading="lazy" decoding="async" alt="Dra. Paloma de Villio, de máscara e jaleco com estampa de foguetes e planetas, durante um atendimento no consultório">
-          </picture>
+              <source type="image/webp" srcset="img/dra-paloma-frente-480.webp 480w, img/dra-paloma-frente-840.webp 840w" sizes="(min-width: 900px) 420px, (min-width: 560px) 400px, 78vw">
+              <img src="img/dra-paloma-frente-840.jpg" srcset="img/dra-paloma-frente-480.jpg 480w, img/dra-paloma-frente-840.jpg 840w" sizes="(min-width: 900px) 420px, (min-width: 560px) 400px, 78vw" width="840" height="840" loading="lazy" decoding="async" alt="Dra. Paloma de Villio sorrindo, sentada à mesa do consultório, com casaco roxo estampado de planetas">
+            </picture>
           <svg class="dra-anel dra-anel-frente" viewBox="0 0 400 200" aria-hidden="true"><path d="M4,100a196,62 0 1,0 392,0a196,62 0 1,0 -392,0ZM33,94a174,41 0 1,0 348,0a174,41 0 1,0 -348,0Z" fill="#F7DB78" stroke="#3D1A4F" stroke-width="2.2" stroke-linejoin="round" fill-rule="evenodd"/></svg>
           <span class="carimbo" aria-hidden="true">
             <svg viewBox="0 0 120 120">
@@ -674,6 +690,27 @@
           </div>
         </div>
       </div>
+
+      <ul class="container dra-fotos" aria-label="Fotos da Dra. Paloma no consultório" tabindex="0">
+        <li class="moldura revelar" style="--i:0">
+            <picture>
+              <source type="image/webp" srcset="img/dra-paloma-retrato-420.webp 420w, img/dra-paloma-retrato-800.webp 800w" sizes="(min-width: 760px) 350px, 72vw">
+              <img src="img/dra-paloma-retrato-800.jpg" srcset="img/dra-paloma-retrato-420.jpg 420w, img/dra-paloma-retrato-800.jpg 800w" sizes="(min-width: 760px) 350px, 72vw" width="800" height="1000" loading="lazy" decoding="async" alt="Dra. Paloma sorrindo, com a mão no queixo, no consultório">
+            </picture>
+        </li>
+        <li class="moldura revelar" style="--i:1">
+            <picture>
+              <source type="image/webp" srcset="img/dra-paloma-dinossauro-420.webp 420w, img/dra-paloma-dinossauro-800.webp 800w" sizes="(min-width: 760px) 350px, 72vw">
+              <img src="img/dra-paloma-dinossauro-800.jpg" srcset="img/dra-paloma-dinossauro-420.jpg 420w, img/dra-paloma-dinossauro-800.jpg 800w" sizes="(min-width: 760px) 350px, 72vw" width="800" height="1000" loading="lazy" decoding="async" alt="Dra. Paloma segurando um dinossauro de pelúcia e um espelhinho de dentista">
+            </picture>
+        </li>
+        <li class="moldura revelar" style="--i:2">
+            <picture>
+              <source type="image/webp" srcset="img/dra-paloma-espelho-420.webp 420w, img/dra-paloma-espelho-800.webp 800w" sizes="(min-width: 760px) 350px, 72vw">
+              <img src="img/dra-paloma-espelho-800.jpg" srcset="img/dra-paloma-espelho-420.jpg 420w, img/dra-paloma-espelho-800.jpg 800w" sizes="(min-width: 760px) 350px, 72vw" width="800" height="1001" loading="lazy" decoding="async" alt="Dra. Paloma com um espelho em formato de dente e um espelhinho de dentista">
+            </picture>
+        </li>
+      </ul>
     </section>
 
     <!-- ===== 7. O CONSULTÓRIO ===== -->
@@ -803,90 +840,7 @@
     <!-- ===== 8. O QUE OS PAIS DIZEM ===== -->
     <div id="depoimentos">
 
-      <!-- ===== DEPOIMENTOS: INÍCIO =====
-           Bloco fácil de remover.
-           PARA TIRAR: troque data-depoimentos="sim" por data-depoimentos="nao" na tag <html>
-           (lá no topo deste arquivo). O carrossel some e entra o bloco "Nota 4,9 no Google".
-           Depois disso, este trecho inteiro, de INÍCIO até FIM, pode ser apagado.
-           Para ver como fica sem mexer no código: abra o site com ?depoimentos=nao no endereço. -->
-      <section class="secao so-depoimentos" aria-labelledby="t-depoimentos">
-        <div class="container">
-          <div class="depo-topo revelar">
-            <p class="nota-numero" aria-hidden="true" data-conta="4.9">4,9</p>
-            <div>
-              <p class="olho"><svg aria-hidden="true"><use href="#i-orbita"/></svg>O que os pais dizem</p>
-              <h2 id="t-depoimentos">Nota 4,9 no Google, <em>com 61 avaliações</em></h2>
-            </div>
-          </div>
-
-          <div class="carrossel revelar" data-carrossel role="region" aria-roledescription="carrossel" aria-label="Depoimentos de pais">
-            <ul class="carrossel-trilho" tabindex="0">
-              <li class="depo">
-                <figure>
-                  <blockquote><p>Hoje foi a primeira consulta com a Dra. Paloma, foi um momento de muito acolhimento e gentileza. Super indico! O consultório é bem organizado, limpo e com um espaço para receber os pequenos.</p></blockquote>
-                  <figcaption>
-                    <span class="estrelas" role="img" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
-                    Avaliação no Google
-                  </figcaption>
-                </figure>
-              </li>
-              <li class="depo">
-                <figure>
-                  <blockquote><p>Muito atenciosa, explica cada procedimento, tira todas as dúvidas com clareza. Recepção também é muito boa: agendamento, comunicação, enfim, tudo.</p></blockquote>
-                  <figcaption>
-                    <span class="estrelas" role="img" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
-                    Avaliação no Google
-                  </figcaption>
-                </figure>
-              </li>
-              <li class="depo">
-                <figure>
-                  <blockquote><p>A experiência com a Dra. Paloma se destacou de forma evidente. Desde o primeiro contato, demonstrou domínio técnico, clareza nas explicações e transparência total.</p></blockquote>
-                  <figcaption>
-                    <span class="estrelas" role="img" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
-                    Avaliação no Google
-                  </figcaption>
-                </figure>
-              </li>
-              <li class="depo">
-                <figure>
-                  <blockquote><p>Cuidou do tratamento do Theo com muita paciência, carinho e atenção em cada detalhe. O atendimento pelo WhatsApp é excelente, e a Vanessa sempre muito prestativa.</p></blockquote>
-                  <figcaption>
-                    <span class="estrelas" role="img" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
-                    Avaliação no Google
-                  </figcaption>
-                </figure>
-              </li>
-              <li class="depo">
-                <figure>
-                  <blockquote><p>Atendimento e educação nota mil, ambiente muito aconchegante para os pequenos.</p></blockquote>
-                  <figcaption>
-                    <span class="estrelas" role="img" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
-                    Avaliação no Google
-                  </figcaption>
-                </figure>
-              </li>
-              <li class="depo">
-                <figure>
-                  <blockquote><p>Dra. Paloma é atenciosa e carinhosa com as crianças, uma excelente profissional!</p></blockquote>
-                  <figcaption>
-                    <span class="estrelas" role="img" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
-                    Avaliação no Google
-                  </figcaption>
-                </figure>
-              </li>
-            </ul>
-            <div class="carrossel-controles">
-              <button type="button" class="carrossel-seta" data-anterior aria-label="Depoimento anterior"><svg aria-hidden="true"><use href="#i-chevron-e"/></svg></button>
-              <div class="carrossel-pontos"></div>
-              <button type="button" class="carrossel-seta" data-proximo aria-label="Próximo depoimento"><svg aria-hidden="true"><use href="#i-chevron-d"/></svg></button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- ===== DEPOIMENTOS: FIM ===== -->
-
-      <!-- Bloco alternativo, sem depoimentos (aparece quando data-depoimentos="nao") -->
+      <!-- Só a nota pública do Google, sem depoimentos (regra de publicidade do CFO) -->
       <section class="secao so-nota" aria-labelledby="t-nota">
         <div class="container">
           <div class="nota-google revelar">
@@ -932,11 +886,21 @@
           </li>
         </ol>
 
-        <div class="centro-acao revelar">
-          <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20a%20primeira%20consulta%20do%20meu%20filho." target="_blank" rel="noopener">
+        <div class="convite">
+          <div class="moldura revelar">
+            <picture>
+              <source type="image/webp" srcset="img/dra-paloma-bocao-600.webp 600w, img/dra-paloma-bocao-1120.webp 1120w" sizes="(min-width: 900px) 560px, 92vw">
+              <img src="img/dra-paloma-bocao-1120.jpg" srcset="img/dra-paloma-bocao-600.jpg 600w, img/dra-paloma-bocao-1120.jpg 1120w" sizes="(min-width: 900px) 560px, 92vw" width="1120" height="980" loading="lazy" decoding="async" alt="Dra. Paloma sorrindo com uma boca gigante de pelúcia, usada para mostrar os dentes às crianças">
+            </picture>
+          </div>
+          <div class="convite-texto revelar" style="--i:1">
+            <h3>A Dra. Paloma espera por vocês</h3>
+            <p>Conte a idade do seu filho e escolha com a recepção o melhor horário para a primeira visita.</p>
+            <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20agendar%20a%20primeira%20consulta%20do%20meu%20filho." target="_blank" rel="noopener">
             <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Agendar a primeira consulta
           </a>
+          </div>
         </div>
       </div>
     </section>
@@ -990,7 +954,7 @@
     </section>
 
     <!-- ===== CHAMADA FINAL ===== -->
-    <section class="final" aria-labelledby="t-final" data-vivo>
+    <section class="final" id="chamada-final" aria-labelledby="t-final" data-vivo>
       <span class="cadentes" aria-hidden="true"><i></i><i></i><i></i></span>
       <svg class="final-orbitas" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g fill="none" stroke="#fff" transform="rotate(-10 600 260)">
@@ -1001,7 +965,14 @@
         <circle cx="1128" cy="128" r="3" fill="#7DCEFC"/><circle cx="90" cy="300" r="3" fill="#FC7A8C"/><circle cx="420" cy="60" r="2.5" fill="#fff"/>
       </svg>
       <div class="container final-miolo revelar">
-        <svg class="final-foguete" viewBox="0 0 56 56" aria-hidden="true"><use href="#ic-foguete"/></svg>
+        <div class="final-retrato">
+          <svg class="dra-anel dra-anel-tras" viewBox="0 0 400 200" aria-hidden="true"><path d="M4,100a196,62 0 1,0 392,0a196,62 0 1,0 -392,0ZM33,94a174,41 0 1,0 348,0a174,41 0 1,0 -348,0Z" fill="#F7DB78" stroke="#3D1A4F" stroke-width="2.2" stroke-linejoin="round" fill-rule="evenodd"/></svg>
+            <picture class="dra-retrato">
+              <source type="image/webp" srcset="img/dra-paloma-sorriso-320.webp 320w, img/dra-paloma-sorriso-560.webp 560w" sizes="220px">
+              <img src="img/dra-paloma-sorriso-560.jpg" srcset="img/dra-paloma-sorriso-320.jpg 320w, img/dra-paloma-sorriso-560.jpg 560w" sizes="220px" width="560" height="560" loading="lazy" decoding="async" alt="Dra. Paloma de Villio sorrindo">
+            </picture>
+          <svg class="dra-anel dra-anel-frente" viewBox="0 0 400 200" aria-hidden="true"><path d="M4,100a196,62 0 1,0 392,0a196,62 0 1,0 -392,0ZM33,94a174,41 0 1,0 348,0a174,41 0 1,0 -348,0Z" fill="#F7DB78" stroke="#3D1A4F" stroke-width="2.2" stroke-linejoin="round" fill-rule="evenodd"/></svg>
+        </div>
         <h2 id="t-final">Vamos agendar a <em>primeira consulta?</em></h2>
         <p>Chame a recepção no WhatsApp. A gente explica tudo com calma.</p>
         <a class="btn btn-whats" href="https://wa.me/5511943690214?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Odontoplanet%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">

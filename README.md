@@ -70,7 +70,7 @@ No Natal, o festão do topo é desenhado pelo `js/main.js` na largura da tela, c
 
 ### Foto de frente da Dra. Paloma
 
-Procure no `index.html` o comentário `TROCAR: foto de frente da Dra. Paloma quando chegar`. A foto esperada é um retrato do peito para cima. Salve a foto nova, quadrada, com os nomes `img/dra-paloma-420` e `img/dra-paloma-620` (em `.webp` e `.jpg`) e atualize o texto do `alt`. O recorte redondo e o anel são feitos pelo CSS. Depois, vale refazer o `og.jpg` com a mesma foto.
+Feito em 21/12: a foto redonda agora é `img/dra-paloma-frente-480` e `-840` (.webp e .jpg), e o `og.jpg` usa a mesma foto.
 
 ### Antes e depois ("Alguns casos atendidos")
 
