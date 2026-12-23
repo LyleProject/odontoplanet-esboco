@@ -598,6 +598,10 @@ h1 { font-size: clamp(2.4rem, 11.9vw, 4.75rem); line-height: 1.02; margin-bottom
   .trat .ilustra { width: 68px; height: 68px; margin-bottom: 20px; }
   .trat p { margin-bottom: 16px; }
   .trat-link { margin-top: auto; }
+  /* cartão que sobra na última linha: ocupa a largura toda, com o ícone ao lado */
+  .trat-larga { grid-column: 1 / -1; display: grid; grid-template-columns: 68px 1fr; column-gap: 26px; }
+  .trat-larga .ilustra { margin-bottom: 0; }
+  .trat-larga p { margin-bottom: 8px; }
   .constelacao { width: 170px; right: 0; top: -50px; opacity: .45; }
   .galeria-nota { grid-template-columns: 5fr 7fr; align-items: center; gap: 56px; padding-top: 26px; }
   .casos-lista { grid-template-columns: 1fr 1fr; }
